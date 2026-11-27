@@ -1,0 +1,1869 @@
+{
+  "meta": {
+    "title": "شبِ جعبه‌ی اسباب‌بازی",
+    "grade": "دوم دبستان",
+    "lessons": [
+      "درس سوم: خرس کوچولو (صفحه ۱۶ تا ۲۲)",
+      "درس چهارم: مدرسه‌ی خرگوش‌ها (صفحه ۲۳ تا ۳۰)"
+    ]
+  },
+  "synonyms": [
+    {
+      "id": "syn-1",
+      "promptWord": "پاکیزه",
+      "correctSynonym": "تمیز",
+      "distractors": ["کثیف", "خسته"],
+      "sentence": "این کلاس پاکیزه و تمیز است.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-2",
+      "promptWord": "خوش‌حال",
+      "correctSynonym": "شاد",
+      "distractors": ["ناراحت", "گرسنه"],
+      "sentence": "آن کودک خوش‌حال و شاد است.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-3",
+      "promptWord": "آهسته",
+      "correctSynonym": "آرام",
+      "distractors": ["تند", "شلوغ"],
+      "sentence": "این ماشین آهسته و آرام می‌رود.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-4",
+      "promptWord": "مراقبت",
+      "correctSynonym": "مواظبت",
+      "distractors": ["شکایت", "استراحت"],
+      "sentence": "او از بچّه‌ها مراقبت و مواظبت می‌کند.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-5",
+      "promptWord": "پاسخ",
+      "correctSynonym": "جواب",
+      "distractors": ["پرسش", "سکوت"],
+      "sentence": "بچّه‌خرگوش‌ها پاسخ و جواب خوبی دادند.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-6",
+      "promptWord": "اوّل",
+      "correctSynonym": "آغاز",
+      "distractors": ["سرانجام", "پایان"],
+      "sentence": "اوّل و آغاز هر کاری باید دقّت کرد.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-7",
+      "promptWord": "تلاش",
+      "correctSynonym": "کوشش",
+      "distractors": ["خواب", "سکوت"],
+      "sentence": "حنایی با تلاش و کوشش زیاد بال زد.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-8",
+      "promptWord": "خیلی",
+      "correctSynonym": "بسیار",
+      "distractors": ["کم", "خالی"],
+      "sentence": "ستاره‌ها خیلی و بسیار زیبا بودند.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-9",
+      "promptWord": "زیبا",
+      "correctSynonym": "خوشگل",
+      "distractors": ["زشت", "کثیف"],
+      "sentence": "چقدر زیبا و خوشگل شدی!",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-10",
+      "promptWord": "سالم",
+      "correctSynonym": "تندرست",
+      "distractors": ["بیمار", "ناراحت"],
+      "sentence": "مردم این شهر تندرست و سالم هستند.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-11",
+      "promptWord": "معلّم",
+      "correctSynonym": "آموزگار",
+      "distractors": ["پزشک", "همسایه"],
+      "sentence": "معلّم و آموزگار با سبد هویج وارد شد.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-12",
+      "promptWord": "پاکیزگی",
+      "correctSynonym": "نظافت",
+      "distractors": ["شلوغی", "خطر"],
+      "sentence": "حنایی پاکیزگی و نظافت را دوست نداشت.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-13",
+      "promptWord": "پرسش",
+      "correctSynonym": "سؤال",
+      "distractors": ["پاسخ", "جواب"],
+      "sentence": "بچّه‌خرگوش‌ها منتظر پرسش و سؤال بعدی بودند.",
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-14",
+      "promptWord": "گفت",
+      "correctSynonym": "فرمود",
+      "distractors": ["خوابید", "شنید"],
+      "sentence": "پیامبر(ص) با مهربانی فرمودند.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-15",
+      "promptWord": "سرانجام",
+      "correctSynonym": "پایان",
+      "distractors": ["آغاز", "اوّل"],
+      "sentence": "سرانجام به گودال آب رسیدند.",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-16",
+      "promptWord": "فوراً",
+      "correctSynonym": "سریع",
+      "distractors": ["آهسته", "یواش"],
+      "sentence": "فوراً او را با نوک‌هایشان بلند کردند.",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-17",
+      "promptWord": "راز",
+      "correctSynonym": "رمز",
+      "distractors": ["خطر", "غصّه"],
+      "sentence": "راز و رمز تندرستی مردم در همین است.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-18",
+      "promptWord": "سفارش",
+      "correctSynonym": "راهنمایی",
+      "distractors": ["شکایت", "سر و صدا"],
+      "sentence": "مردم به سفارش‌ها و راهنمایی‌های من عمل می‌کنند.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-19",
+      "promptWord": "شاداب",
+      "correctSynonym": "سرحال",
+      "distractors": ["خسته", "بیمار"],
+      "sentence": "استراحت کن تا دوباره سالم و شاداب شوی.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "syn-20",
+      "promptWord": "دوست",
+      "correctSynonym": "رفیق",
+      "distractors": ["دشمن", "میکروب"],
+      "sentence": "خال‌خالی همسایه و دوستِ مهربانِ حنایی بود.",
+      "lesson": 4,
+      "sourcePage": 29,
+      "sourceType": "book"
+    }
+  ],
+  "punctuation": [
+    {
+      "id": "punc-1",
+      "round": 1,
+      "sentenceBody": "آیا میکروب‌ها موجودات خطرناکی هستند",
+      "mark": "؟",
+      "intonation": "question",
+      "explanation": "کلمه‌ی «آیا» نشان می‌دهد این جمله سؤال می‌پرسد، پس علامت پرسش (؟) می‌گیرد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-2",
+      "round": 1,
+      "sentenceBody": "من می‌خواهم با میکروب‌ها بجنگم",
+      "mark": ".",
+      "intonation": "statement",
+      "explanation": "این جمله خبر می‌دهد، پس در پایان آن نقطه (.) قرار می‌گیرد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-3",
+      "round": 1,
+      "sentenceBody": "تو آن‌ها را اینجا ندیده‌ای",
+      "mark": "؟",
+      "intonation": "question",
+      "explanation": "خرس کوچولو از گنجشک سؤال پرسید، پس علامت پرسش (؟) درست است.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-4",
+      "round": 1,
+      "sentenceBody": "میکروب‌ها در جاهای کثیف زندگی می‌کنند",
+      "mark": ".",
+      "intonation": "statement",
+      "explanation": "این جمله خبر می‌دهد، پس در پایان آن نقطه (.) می‌گذاریم.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-5",
+      "round": 1,
+      "sentenceBody": "مگر چه اتّفاقی در این شهر افتاده است",
+      "mark": "؟",
+      "intonation": "question",
+      "explanation": "این جمله سؤال می‌پرسد، پس علامت پرسش (؟) می‌خواهد.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-6",
+      "round": 1,
+      "sentenceBody": "دیشب باد آسمان را تکان داد",
+      "mark": ".",
+      "intonation": "statement",
+      "explanation": "این جمله یک خبر می‌دهد، پس نقطه (.) در پایانش قرار می‌گیرد.",
+      "lesson": 3,
+      "sourcePage": 22,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-7",
+      "round": 1,
+      "sentenceBody": "ای رسول خدا چه سفارش‌هایی به مردم کرده‌اید",
+      "mark": "؟",
+      "intonation": "question",
+      "explanation": "پزشک سؤال پرسید، پس علامت پرسش (؟) می‌گیرد.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-8",
+      "round": 1,
+      "sentenceBody": "داشتن گوش‌های سالم خیلی مهم است",
+      "mark": ".",
+      "intonation": "statement",
+      "explanation": "این جمله خبری است و در پایان آن نقطه (.) می‌گذاریم.",
+      "lesson": 4,
+      "sourcePage": 25,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-9",
+      "round": 1,
+      "sentenceBody": "فکر می‌کنید چرا خدا به ما گوش داده است",
+      "mark": "؟",
+      "intonation": "question",
+      "explanation": "معلّم با «چرا» سؤال پرسید، پس علامت پرسش (؟) درست است.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-10",
+      "round": 1,
+      "sentenceBody": "ما از صدای پرنده‌ها لذّت می‌بریم",
+      "mark": ".",
+      "intonation": "statement",
+      "explanation": "این جمله خبر می‌دهد، پس نقطه (.) درست است.",
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-11",
+      "round": 1,
+      "sentenceBody": "اگر گوش نداشتیم چه می‌شد",
+      "mark": "؟",
+      "intonation": "question",
+      "explanation": "کلمه‌ی «چه می‌شد» نشانه‌ی پرسش است، پس (؟) می‌گیرد.",
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-12",
+      "round": 1,
+      "sentenceBody": "حنایی از شست‌وشو بدش می‌آمد",
+      "mark": ".",
+      "intonation": "statement",
+      "explanation": "این جمله خبری است و با نقطه (.) تمام می‌شود.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-13",
+      "round": 1,
+      "sentenceBody": "حنایی تو چرا مثل همه خودت را در گودال آب نمی‌شویی",
+      "mark": "؟",
+      "intonation": "question",
+      "explanation": "خال‌خالی با «چرا» سؤال پرسید، پس علامت پرسش (؟) درست است.",
+      "lesson": 4,
+      "sourcePage": 29,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-14",
+      "round": 1,
+      "sentenceBody": "همیشه پاکیزه باش تا پیش همه عزیز باشی",
+      "mark": ".",
+      "intonation": "statement",
+      "explanation": "این جمله خبری و راهنمایی است، پس نقطه (.) می‌گیرد.",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-15",
+      "round": 2,
+      "sentenceBody": "امروز هوا سرد است",
+      "mark": "؟",
+      "intonation": "question",
+      "isListeningRound": true,
+      "toneClue": "لحنِ پرسشی (صدای جسی در پایان جمله بالا می‌رود و سؤال می‌پرسد)",
+      "explanation": "جسی با لحن پرسشی پرسید «امروز هوا سرد است؟» پس علامت پرسش (؟) می‌خواهد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "punc-16",
+      "round": 2,
+      "sentenceBody": "امروز هوا سرد است",
+      "mark": ".",
+      "intonation": "statement",
+      "isListeningRound": true,
+      "toneClue": "لحنِ خبری (صدای جسی آرام و معمولی خبر می‌دهد)",
+      "explanation": "این بار جسی فقط خبر داد «امروز هوا سرد است.» پس دروازه‌ی نقطه (.) درست است!",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    }
+  ],
+  "antonyms": [
+    {
+      "id": "ant-1",
+      "word": "کثیف",
+      "opposite": "تمیز",
+      "distractors": ["بیمار", "خطرناک"],
+      "context": "خرس کوچولو یاد گرفت دست‌های کثیف را تمیز بشوید.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-2",
+      "word": "بیمار",
+      "opposite": "سالم",
+      "distractors": ["خسته", "ناراحت"],
+      "context": "مادر گفت استراحت کنی تا دوباره سالم شوی.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-3",
+      "word": "گرسنه",
+      "opposite": "سیر",
+      "distractors": ["بسیار", "زیبا"],
+      "context": "در حکایت راه سلامتی، پیش از سیر شدن دست از غذا می‌کشند.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-4",
+      "word": "ناراحت",
+      "opposite": "خوش‌حال",
+      "distractors": ["آرام", "بی‌کار"],
+      "context": "بچّه‌خرگوش‌ها با خوش‌حالی از کلاس بیرون رفتند.",
+      "lesson": 4,
+      "sourcePage": 25,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-5",
+      "word": "زشت",
+      "opposite": "زیبا",
+      "distractors": ["کثیف", "کم"],
+      "context": "خال‌خالی گفت: به‌به حنایی، چقدر زیبا و خوشگل شدی!",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-6",
+      "word": "کم",
+      "opposite": "زیاد",
+      "distractors": ["آهسته", "سالم"],
+      "context": "پرهای حنایی کم می‌شد اما پس از نظافت دوباره سالم ماند.",
+      "lesson": 4,
+      "sourcePage": 29,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-7",
+      "word": "اوّل",
+      "opposite": "آخر",
+      "distractors": ["آغاز", "بالا"],
+      "context": "داستان از اوّل تا آخر و سرانجام پیش می‌رود.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-8",
+      "word": "سکوت",
+      "opposite": "شلوغی",
+      "distractors": ["آرامش", "خواب"],
+      "context": "بچّه‌خرگوش‌ها در سکوت نشسته بودند، نه در شلوغی!",
+      "lesson": 4,
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-9",
+      "word": "خواب",
+      "opposite": "بیدار",
+      "distractors": ["آرام", "خسته"],
+      "context": "شاعر ستاره‌ها را در خواب دید، نه وقتی بیدار بود.",
+      "lesson": 3,
+      "sourcePage": 22,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-10",
+      "word": "آهسته",
+      "opposite": "تند",
+      "distractors": ["آرام", "کم"],
+      "context": "مخالفِ آهسته و یواش، تند و سریع است.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-11",
+      "word": "صبح",
+      "opposite": "شب",
+      "distractors": ["آسمان", "باد"],
+      "context": "خرس کوچولو صبح زود به راه افتاد، نه شب!",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-12",
+      "word": "بالا",
+      "opposite": "پایین",
+      "distractors": ["اوّل", "خالی"],
+      "context": "ستاره‌ی سوم را به بالا پرتاب کردم، نه پایین!",
+      "lesson": 3,
+      "sourcePage": 22,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-13",
+      "word": "باادب",
+      "opposite": "بی‌ادب",
+      "distractors": ["بی‌کار", "بی‌هدف"],
+      "context": "کسی که ادب دارد باادب است و مخالفش بی‌ادب است.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-14",
+      "word": "باحوصله",
+      "opposite": "بی‌حوصله",
+      "distractors": ["بی‌هنر", "بی‌سواد"],
+      "context": "خرس کوچولو بی‌حوصله بود، مخالفش باحوصله است.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-15",
+      "word": "باهنر",
+      "opposite": "بی‌هنر",
+      "distractors": ["بی‌ادب", "بی‌کار"],
+      "context": "مخالفِ باهنر می‌شود بی‌هنر.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-16",
+      "word": "باسواد",
+      "opposite": "بی‌سواد",
+      "distractors": ["بی‌سلیقه", "بی‌هدف"],
+      "context": "مخالفِ باسواد می‌شود بی‌سواد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-17",
+      "word": "باسلیقه",
+      "opposite": "بی‌سلیقه",
+      "distractors": ["بی‌حوصله", "بی‌ادب"],
+      "context": "مخالفِ باسلیقه می‌شود بی‌سلیقه.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-18",
+      "word": "پرسش",
+      "opposite": "پاسخ",
+      "distractors": ["سؤال", "سکوت"],
+      "context": "معلّم پرسش کرد و خرگوش‌ها پاسخ دادند.",
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-19",
+      "word": "خطرناک",
+      "opposite": "بی‌خطر",
+      "distractors": ["کثیف", "بیمار"],
+      "context": "میکروب‌ها خطرناکند؛ مخالفِ خطرناک، بی‌خطر و امن است.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "ant-20",
+      "word": "پُر",
+      "opposite": "خالی",
+      "distractors": ["زیاد", "تمیز"],
+      "context": "سبد معلّم پُر از هویج بود، نه خالی!",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    }
+  ],
+  "biPrefixes": [
+    {
+      "id": "bi-1",
+      "root": "ادب",
+      "rootDistractors": ["هنر", "حوصله"],
+      "combined": "بی‌ادب",
+      "riddle": "کسی است که ادب ندارد.",
+      "meaning": "کسی است که ادب ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-2",
+      "root": "حوصله",
+      "rootDistractors": ["سواد", "کار"],
+      "combined": "بی‌حوصله",
+      "riddle": "کسی است که حوصله ندارد.",
+      "meaning": "کسی است که حوصله ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-3",
+      "root": "کار",
+      "rootDistractors": ["هدف", "سلیقه"],
+      "combined": "بی‌کار",
+      "riddle": "کسی است که کار ندارد.",
+      "meaning": "کسی است که کار ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-4",
+      "root": "هدف",
+      "rootDistractors": ["ادب", "سواد"],
+      "combined": "بی‌هدف",
+      "riddle": "کسی است که هدف ندارد.",
+      "meaning": "کسی است که هدف ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-5",
+      "root": "اهمّیت",
+      "rootDistractors": ["هنر", "کار"],
+      "combined": "بی‌اهمّیت",
+      "riddle": "چیزی است که اهمّیت ندارد.",
+      "meaning": "چیزی است که اهمّیت ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-6",
+      "root": "هنر",
+      "rootDistractors": ["حوصله", "سلیقه"],
+      "combined": "بی‌هنر",
+      "riddle": "کسی است که هنر ندارد.",
+      "meaning": "کسی است که هنر ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-7",
+      "root": "سلیقه",
+      "rootDistractors": ["ادب", "هدف"],
+      "combined": "بی‌سلیقه",
+      "riddle": "کسی است که سلیقه ندارد.",
+      "meaning": "کسی است که سلیقه ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-8",
+      "root": "سواد",
+      "rootDistractors": ["کار", "هنر"],
+      "combined": "بی‌سواد",
+      "riddle": "کسی است که سواد ندارد.",
+      "meaning": "کسی است که سواد ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-9",
+      "root": "صدا",
+      "rootDistractors": ["خطر", "تلاش"],
+      "combined": "بی‌صدا",
+      "riddle": "کسی یا چیزی است که صدا ندارد و آرام است.",
+      "meaning": "کسی یا چیزی که صدا ندارد.",
+      "lesson": 4,
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-10",
+      "root": "خطر",
+      "rootDistractors": ["غصّه", "نظافت"],
+      "combined": "بی‌خطر",
+      "riddle": "چیزی است که خطر ندارد و امن است.",
+      "meaning": "چیزی که خطر ندارد و امن است.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-11",
+      "root": "نظافت",
+      "rootDistractors": ["صدا", "مواظبت"],
+      "combined": "بی‌نظافت",
+      "riddle": "کسی است که نظافت و پاکیزگی ندارد.",
+      "meaning": "کسی که نظافت ندارد.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-12",
+      "root": "مواظبت",
+      "rootDistractors": ["خطر", "غصّه"],
+      "combined": "بی‌مواظبت",
+      "riddle": "چیزی است که از آن مواظبت و نگهداری نمی‌شود.",
+      "meaning": "چیزی که از آن مواظبت نمی‌شود.",
+      "lesson": 4,
+      "sourcePage": 25,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-13",
+      "root": "غصّه",
+      "rootDistractors": ["تلاش", "صدا"],
+      "combined": "بی‌غصّه",
+      "riddle": "کسی است که غصّه و ناراحتی ندارد.",
+      "meaning": "کسی که غصّه ندارد.",
+      "lesson": 4,
+      "sourcePage": 29,
+      "sourceType": "book"
+    },
+    {
+      "id": "bi-14",
+      "root": "تلاش",
+      "rootDistractors": ["نظافت", "ادب"],
+      "combined": "بی‌تلاش",
+      "riddle": "کسی است که تلاش و کوشش نمی‌کند.",
+      "meaning": "کسی که تلاش نمی‌کند.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    }
+  ],
+  "spellingRepairs": [
+    {
+      "id": "sp-1",
+      "wrongWord": "کسیف",
+      "correctWord": "کثیف",
+      "before": "ک",
+      "after": "یف",
+      "correctLetter": "ث",
+      "distractorLetters": ["س", "ص"],
+      "hint": "با دست‌های «کثیف»ش عسل خورد.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-2",
+      "wrongWord": "عصل",
+      "correctWord": "عسل",
+      "before": "ع",
+      "after": "ل",
+      "correctLetter": "س",
+      "distractorLetters": ["ص", "ث"],
+      "hint": "بالای درخت یک کندوی «عسل» بود.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-3",
+      "wrongWord": "حوسله",
+      "correctWord": "حوصله",
+      "before": "حو",
+      "after": "له",
+      "correctLetter": "ص",
+      "distractorLetters": ["س", "ث"],
+      "hint": "خرس کوچولو ناراحت و بی‌«حوصله» به راه افتاد.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-4",
+      "wrongWord": "استراهت",
+      "correctWord": "استراحت",
+      "before": "استرا",
+      "after": "ت",
+      "correctLetter": "ح",
+      "distractorLetters": ["ه", "خ"],
+      "hint": "زیر درختی نشست تا «استراحت» کند.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-5",
+      "wrongWord": "خترناک",
+      "correctWord": "خطرناک",
+      "before": "خ",
+      "after": "رناک",
+      "correctLetter": "ط",
+      "distractorLetters": ["ت", "ظ"],
+      "hint": "میکروب‌ها موجودات «خطرناک»ی هستند.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-6",
+      "wrongWord": "صلیقه",
+      "correctWord": "سلیقه",
+      "before": "",
+      "after": "لیقه",
+      "correctLetter": "س",
+      "distractorLetters": ["ص", "ث"],
+      "hint": "بی‌«سلیقه» یعنی کسی که سلیقه ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-7",
+      "wrongWord": "احمّیت",
+      "correctWord": "اهمّیت",
+      "before": "ا",
+      "after": "مّیت",
+      "correctLetter": "ه",
+      "distractorLetters": ["ح", "خ"],
+      "hint": "بی‌«اهمّیت» چیزی است که اهمّیت ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-8",
+      "wrongWord": "پزذک",
+      "correctWord": "پزشک",
+      "before": "پ",
+      "after": "شک",
+      "correctLetter": "ز",
+      "distractorLetters": ["ذ", "ض"],
+      "hint": "روزی «پزشک»ی نزد پیامبر(ص) رفت.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-9",
+      "wrongWord": "موازبت",
+      "correctWord": "مواظبت",
+      "before": "موا",
+      "after": "بت",
+      "correctLetter": "ظ",
+      "distractorLetters": ["ز", "ذ"],
+      "hint": "باید از گوش‌هایمان خوب «مواظبت» کنیم.",
+      "lesson": 4,
+      "sourcePage": 25,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-10",
+      "wrongWord": "مراغبت",
+      "correctWord": "مراقبت",
+      "before": "مرا",
+      "after": "بت",
+      "correctLetter": "ق",
+      "distractorLetters": ["غ", "ک"],
+      "hint": "او از بچّه‌ها «مراقبت» می‌کند.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-11",
+      "wrongWord": "لزّت",
+      "correctWord": "لذّت",
+      "before": "ل",
+      "after": "ت",
+      "correctLetter": "ذ",
+      "distractorLetters": ["ز", "ض"],
+      "hint": "از خیلی چیزها هم «لذّت» نمی‌بردیم.",
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-12",
+      "wrongWord": "نضافت",
+      "correctWord": "نظافت",
+      "before": "ن",
+      "after": "افت",
+      "correctLetter": "ظ",
+      "distractorLetters": ["ز", "ض"],
+      "hint": "حنایی پاکیزگی و «نظافت» را دوست نداشت.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-13",
+      "wrongWord": "غسّه",
+      "correctWord": "غصّه",
+      "before": "غ",
+      "after": "ه",
+      "correctLetter": "ص",
+      "distractorLetters": ["س", "ث"],
+      "hint": "خال‌خالی خیلی «غصّه» می‌خورد.",
+      "lesson": 4,
+      "sourcePage": 29,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-14",
+      "wrongWord": "مالّم",
+      "correctWord": "معلّم",
+      "before": "م",
+      "after": "لّم",
+      "correctLetter": "ع",
+      "distractorLetters": ["ا", "غ"],
+      "hint": "بچّه‌خرگوش‌ها منتظر «معلّم» بودند.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-15",
+      "wrongWord": "حویج",
+      "correctWord": "هویج",
+      "before": "",
+      "after": "ویج",
+      "correctLetter": "ه",
+      "distractorLetters": ["ح", "خ"],
+      "hint": "معلّم با سبد «هویج» وارد شد.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-16",
+      "wrongWord": "شقال",
+      "correctWord": "شغال",
+      "before": "ش",
+      "after": "ال",
+      "correctLetter": "غ",
+      "distractorLetters": ["ق", "خ"],
+      "hint": "صدای روباه‌ها و «شغال»ها را نمی‌شنیدیم.",
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-17",
+      "wrongWord": "سدا",
+      "correctWord": "صدا",
+      "before": "",
+      "after": "دا",
+      "correctLetter": "ص",
+      "distractorLetters": ["س", "ث"],
+      "hint": "خدا به ما گوش داده برای اینکه «صدا»ها را بشنویم.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-18",
+      "wrongWord": "سبح",
+      "correctWord": "صبح",
+      "before": "",
+      "after": "بح",
+      "correctLetter": "ص",
+      "distractorLetters": ["س", "ث"],
+      "hint": "یک روز «صبح» زود چوبی برداشت.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-19",
+      "wrongWord": "غزا",
+      "correctWord": "غذا",
+      "before": "غ",
+      "after": "ا",
+      "correctLetter": "ذ",
+      "distractorLetters": ["ز", "ظ"],
+      "hint": "دست‌هایت را قبل از «غذا» خوردن بشویی.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-20",
+      "wrongWord": "صفارش",
+      "correctWord": "سفارش",
+      "before": "",
+      "after": "فارش",
+      "correctLetter": "س",
+      "distractorLetters": ["ص", "ث"],
+      "hint": "مردم به «سفارش»های من عمل می‌کنند.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-21",
+      "wrongWord": "صکوت",
+      "correctWord": "سکوت",
+      "before": "",
+      "after": "کوت",
+      "correctLetter": "س",
+      "distractorLetters": ["ص", "ث"],
+      "hint": "بچّه‌خرگوش‌ها در «سکوت» منتظر بودند.",
+      "lesson": 4,
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-22",
+      "wrongWord": "سورت",
+      "correctWord": "صورت",
+      "before": "",
+      "after": "ورت",
+      "correctLetter": "ص",
+      "distractorLetters": ["س", "ث"],
+      "hint": "داستان را به «صورت» نمایش اجرا کنید.",
+      "lesson": 4,
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-23",
+      "wrongWord": "شکایط",
+      "correctWord": "شکایت",
+      "before": "شکای",
+      "after": "",
+      "correctLetter": "ت",
+      "distractorLetters": ["ط", "د"],
+      "hint": "همه از دستش «شکایت» می‌کردند.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-24",
+      "wrongWord": "همام",
+      "correctWord": "حمّام",
+      "before": "",
+      "after": "مّام",
+      "correctLetter": "ح",
+      "distractorLetters": ["ه", "خ"],
+      "hint": "حنایی گفت: من دوست ندارم به «حمّام» بروم.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-25",
+      "wrongWord": "عذیز",
+      "correctWord": "عزیز",
+      "before": "ع",
+      "after": "یز",
+      "correctLetter": "ز",
+      "distractorLetters": ["ذ", "ظ"],
+      "hint": "تا همیشه پاکیزه و پیش همه «عزیز» باشد.",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-26",
+      "wrongWord": "قودال",
+      "correctWord": "گودال",
+      "before": "",
+      "after": "ودال",
+      "correctLetter": "گ",
+      "distractorLetters": ["ق", "ک"],
+      "hint": "حنایی را انداختند توی «گودال» آب.",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-27",
+      "wrongWord": "آحسته",
+      "correctWord": "آهسته",
+      "before": "آ",
+      "after": "سته",
+      "correctLetter": "ه",
+      "distractorLetters": ["ح", "خ"],
+      "hint": "این ماشین «آهسته» می‌رود.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-28",
+      "wrongWord": "خوش‌هال",
+      "correctWord": "خوش‌حال",
+      "before": "خوش‌",
+      "after": "ال",
+      "correctLetter": "ح",
+      "distractorLetters": ["ه", "خ"],
+      "hint": "با «خوش‌حال»ی از کلاس بیرون رفتند.",
+      "lesson": 4,
+      "sourcePage": 25,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-29",
+      "wrongWord": "پاسق",
+      "correctWord": "پاسخ",
+      "before": "پاس",
+      "after": "",
+      "correctLetter": "خ",
+      "distractorLetters": ["ق", "غ"],
+      "hint": "فکر کردید و «پاسخ»های خوبی دادید.",
+      "lesson": 4,
+      "sourcePage": 25,
+      "sourceType": "book"
+    },
+    {
+      "id": "sp-30",
+      "wrongWord": "موجوداط",
+      "correctWord": "موجودات",
+      "before": "موجودا",
+      "after": "",
+      "correctLetter": "ت",
+      "distractorLetters": ["ط", "د"],
+      "hint": "میکروب‌ها «موجودات» خطرناکی هستند.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    }
+  ],
+  "tanvinWords": [
+    {
+      "id": "tan-1",
+      "correct": "لطفاً",
+      "wrong": "لطفن",
+      "sentence": "لطفاً قبل از غذا دست‌هایت را با آب و صابون بشوی.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "tan-2",
+      "correct": "حتماً",
+      "wrong": "حتمن",
+      "sentence": "حتماً از گوش‌های سالم خود خوب مواظبت کن.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "tan-3",
+      "correct": "معمولاً",
+      "wrong": "معمولن",
+      "sentence": "میکروب‌ها معمولاً در جاهای کثیف زندگی می‌کنند.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "tan-4",
+      "correct": "مثلاً",
+      "wrong": "مثلن",
+      "sentence": "مثلاً صدای روباه‌ها و شغال‌ها خطرناک است.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "tan-5",
+      "correct": "فعلاً",
+      "wrong": "فعلن",
+      "sentence": "خرس کوچولو گفت: فعلاً خسته‌ام، فردا با میکروب‌ها می‌جنگم.",
+      "lesson": 4,
+      "sourcePage": 27,
+      "sourceType": "book"
+    },
+    {
+      "id": "tan-6",
+      "correct": "فوراً",
+      "wrong": "فورن",
+      "sentence": "پرنده‌های همسایه فوراً حنایی را با نوک‌هایشان بلند کردند.",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    }
+  ],
+  "dictationWords": [
+    {
+      "id": "dic-1",
+      "tier": 1,
+      "word": "گنجشک",
+      "blocks": ["گنـ", "ـجشک"],
+      "distractor": "قنـ",
+      "sentence": "خرس کوچولو در راه به یک بچّه‌گنجشک رسید.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-2",
+      "tier": 1,
+      "word": "خرگوش‌ها",
+      "blocks": ["خر", "گوش", "ها"],
+      "distractor": "قوش",
+      "sentence": "بچّه‌خرگوش‌ها منتظر معلّم بودند.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-3",
+      "tier": 1,
+      "word": "پزشک",
+      "blocks": ["پـ", "ـزشک"],
+      "distractor": "بـ",
+      "sentence": "روزی پزشکی نزد پیامبر(ص) رفت.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-4",
+      "tier": 1,
+      "word": "سلیقه",
+      "blocks": ["سـ", "ـلیـ", "ـقه"],
+      "distractor": "صـ",
+      "sentence": "بی‌سلیقه یعنی کسی که سلیقه ندارد.",
+      "lesson": 3,
+      "sourcePage": 19,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-5",
+      "tier": 1,
+      "word": "نظافت",
+      "blocks": ["نـ", "ـظا", "فت"],
+      "distractor": "ـزا",
+      "sentence": "حنایی پاکیزگی و نظافت را دوست نداشت.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-6",
+      "tier": 1,
+      "word": "میکروب‌ها",
+      "blocks": ["میـ", "ـکروب", "ها"],
+      "distractor": "ـقروب",
+      "sentence": "میکروب‌ها موجودات خطرناکی هستند.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-7",
+      "tier": 1,
+      "word": "تندرست",
+      "blocks": ["تنـ", "ـد", "رست"],
+      "distractor": "طنـ",
+      "sentence": "مردم این شهر تندرست و سالم هستند.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-8",
+      "tier": 1,
+      "word": "ستاره",
+      "blocks": ["سـ", "ـتا", "ره"],
+      "distractor": "صـ",
+      "sentence": "سه تا ستاره در دستم افتاد.",
+      "lesson": 3,
+      "sourcePage": 22,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-9",
+      "tier": 1,
+      "word": "پشمالو",
+      "blocks": ["پشـ", "ـما", "لو"],
+      "distractor": "قشـ",
+      "sentence": "پشمالو گفت با گوش صداها را می‌شنویم.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-10",
+      "tier": 1,
+      "word": "خاکستری",
+      "blocks": ["خا", "کسـ", "ـتـ", "ـری"],
+      "distractor": "کصـ",
+      "sentence": "خاکستری از خطر روباه‌ها و شغال‌ها گفت.",
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-11",
+      "tier": 1,
+      "word": "آموزگار",
+      "blocks": ["آ", "موز", "گار"],
+      "distractor": "موذ",
+      "sentence": "آموزگار با مهربانی به بچّه‌ها لبخند زد.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-12",
+      "tier": 1,
+      "word": "پاکیزگی",
+      "blocks": ["پا", "کیـ", "ـز", "گی"],
+      "distractor": "قیـ",
+      "sentence": "پاکیزگی بهترین راه جنگیدن با میکروب‌هاست.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-13",
+      "tier": 1,
+      "word": "پرطلا",
+      "blocks": ["پر", "طـ", "ـلا"],
+      "distractor": "تـ",
+      "sentence": "پرطلا از بوی بد حنایی شکایت می‌کرد.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-14",
+      "tier": 1,
+      "word": "خال‌خالی",
+      "blocks": ["خال", "خا", "لی"],
+      "distractor": "غال",
+      "sentence": "خال‌خالی همسایه و دوستِ مهربانِ حنایی بود.",
+      "lesson": 4,
+      "sourcePage": 29,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-15",
+      "tier": 2,
+      "word": "کثیف",
+      "blocks": ["کـ", "ـثـ", "ـیـ", "ـف"],
+      "distractor": "ـسـ",
+      "sentence": "عسل‌ها را با همان دست‌های کثیفش خورد.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-16",
+      "tier": 2,
+      "word": "عسل",
+      "blocks": ["عـ", "ـسـ", "ـل"],
+      "distractor": "ـصـ",
+      "sentence": "بالای درخت یک کندوی عسل بود.",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-17",
+      "tier": 2,
+      "word": "هویج",
+      "blocks": ["هـ", "ـو", "یـ", "ـج"],
+      "distractor": "حـ",
+      "sentence": "معلّم با سبدِ هویج وارد کلاس شد.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-18",
+      "tier": 2,
+      "word": "شغال",
+      "blocks": ["شـ", "ـغـ", "ـا", "ل"],
+      "distractor": "ـقـ",
+      "sentence": "خاکستری گفت: صدای روباه‌ها و شغال‌ها را نمی‌شنیدیم.",
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-19",
+      "tier": 2,
+      "word": "لذّت",
+      "blocks": ["لـ", "ـذ", "ت"],
+      "distractor": "ـز",
+      "sentence": "برفی گفت: از صدای پرنده‌ها لذّت نمی‌بردیم.",
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-20",
+      "tier": 2,
+      "word": "غصّه",
+      "blocks": ["غـ", "ـصـ", "ـه"],
+      "distractor": "قـ",
+      "sentence": "خال‌خالی خیلی غصّه می‌خورد.",
+      "lesson": 4,
+      "sourcePage": 29,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-21",
+      "tier": 2,
+      "word": "صدا",
+      "blocks": ["صـ", "ـد", "ا"],
+      "distractor": "سـ",
+      "sentence": "خدا به ما گوش داده تا صداها را بشنویم.",
+      "lesson": 4,
+      "sourcePage": 23,
+      "sourceType": "book"
+    },
+    {
+      "id": "dic-22",
+      "tier": 2,
+      "word": "صبح",
+      "blocks": ["صـ", "ـبـ", "ـح"],
+      "distractor": "سـ",
+      "sentence": "یک روز صبح زود چوبی برداشت.",
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-bear",
+      "title": "داستان خرس کوچولو",
+      "lesson": 3,
+      "sourcePage": 16,
+      "steps": [
+        { "order": 1, "badge": "اوّل", "icon": "🐻", "text": "خرس کوچولو چوبی برداشت تا با میکروب‌ها بجنگد." },
+        { "order": 2, "badge": "سپس", "icon": "🐘", "text": "به حرف بچّه‌گنجشک و بچّه‌فیل گوش نکرد." },
+        { "order": 3, "badge": "بعد", "icon": "🍯", "text": "زیر درخت نشست و با دست‌های کثیفش عسل خورد." },
+        { "order": 4, "badge": "سرانجام", "icon": "🧼", "text": "بیمار شد و مادرش راه پاکیزگی را به او یاد داد." }
+      ]
+    },
+    {
+      "id": "story-health",
+      "title": "حکایت راه سلامتی",
+      "lesson": 3,
+      "sourcePage": 21,
+      "steps": [
+        { "order": 1, "badge": "اوّل", "icon": "🩺", "text": "پزشکی نزد پیامبر(ص) رفت و از بی‌کاری خود گفت." },
+        { "order": 2, "badge": "سپس", "icon": "✨", "text": "پیامبر(ص) فرمودند مردم به سفارش‌های من عمل می‌کنند." },
+        { "order": 3, "badge": "بعد", "icon": "🍽️", "text": "سفارش این بود که پیش از سیر شدن دست از غذا بکشند." },
+        { "order": 4, "badge": "سرانجام", "icon": "💚", "text": "پزشک فهمید راز تندرستی مردم همین است." }
+      ]
+    },
+    {
+      "id": "story-rabbits",
+      "title": "مدرسه‌ی خرگوش‌ها",
+      "lesson": 4,
+      "sourcePage": 23,
+      "steps": [
+        { "order": 1, "badge": "اوّل", "icon": "🥕", "text": "معلّم با سبد هویج وارد کلاس شد." },
+        { "order": 2, "badge": "سپس", "icon": "🐰", "text": "بچّه‌خرگوش‌ها درباره‌ی فایده‌ی گوش فکر کردند و پاسخ دادند." },
+        { "order": 3, "badge": "بعد", "icon": "👂", "text": "دُم‌پنبه‌ای گفت باید گوش‌ها را همیشه تمیز نگه داریم." },
+        { "order": 4, "badge": "سرانجام", "icon": "🎉", "text": "زنگ مدرسه خورد و بچّه‌ها هویج جایزه گرفتند." }
+      ]
+    },
+    {
+      "id": "story-hanayi",
+      "title": "تمیز باش و عزیز باش",
+      "lesson": 4,
+      "sourcePage": 28,
+      "steps": [
+        { "order": 1, "badge": "اوّل", "icon": "🐤", "text": "حنایی حمّام نمی‌رفت و پرهایش پر از گرد و خاک بود." },
+        { "order": 2, "badge": "سپس", "icon": "🐦", "text": "پرطلا از بوی بد او شکایت کرد و پرهای حنایی ریخت." },
+        { "order": 3, "badge": "بعد", "icon": "💧", "text": "پرنده‌های همسایه او را بلند کردند و در گودال آب انداختند." },
+        { "order": 4, "badge": "سرانجام", "icon": "🌟", "text": "حنایی خودش را شست و پاکیزه و عزیز شد." }
+      ]
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "tf-1",
+      "statement": "میکروب‌ها موجودات خطرناکی هستند.",
+      "isTrue": true,
+      "feedback": "آفرین! میکروب‌ها خطرناکند و با شستن دست‌ها از آن‌ها دور می‌شویم.",
+      "lesson": 3,
+      "sourcePage": 18,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-2",
+      "statement": "خرس کوچولو همه‌ی حرف‌های بچّه‌فیل را فهمیده بود.",
+      "isTrue": false,
+      "feedback": "دقیقاً نادرست است! خرس کوچولو از حرف‌های بچّه‌فیل چیزی نفهمیده بود.",
+      "lesson": 3,
+      "sourcePage": 18,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-3",
+      "statement": "برای جنگیدن با میکروب‌ها بهتر است همیشه خود را پاکیزه نگه داریم.",
+      "isTrue": true,
+      "feedback": "عالی! پاکیزگی بهترین راه جنگیدن با میکروب‌هاست.",
+      "lesson": 3,
+      "sourcePage": 18,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-4",
+      "statement": "خرس کوچولو توانست با چوب همه‌ی میکروب‌ها را شکست دهد.",
+      "isTrue": false,
+      "feedback": "درست گفتی! میکروب‌ها با چوب شکست نمی‌خورند، فقط با پاکیزگی و شستن دست‌ها!",
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-5",
+      "statement": "مردم شهر به سفارش‌های پیامبر(ص) عمل می‌کردند و تندرست بودند.",
+      "isTrue": true,
+      "feedback": "آفرین! عمل به سفارش‌های پیامبر(ص) راز تندرستی مردم بود.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-6",
+      "statement": "پیامبر(ص) فرمودند تا کاملاً سیر نشده‌اید دست از غذا نکشید.",
+      "isTrue": false,
+      "feedback": "آفرین! نادرست است؛ فرمودند پیش از سیر شدن دست از غذا بکشند.",
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-7",
+      "statement": "وقتی معلّم وارد کلاس خرگوش‌ها شد، کتابی در دست داشت.",
+      "isTrue": false,
+      "feedback": "آفرین! نادرست است، معلّم با سبدِ هویج وارد کلاس شد.",
+      "lesson": 4,
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-8",
+      "statement": "داشتن گوش‌های سالم، اهمّیت زیادی ندارد.",
+      "isTrue": false,
+      "feedback": "درست گفتی! داشتن گوش‌های سالم خیلی مهم است.",
+      "lesson": 4,
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-9",
+      "statement": "اگر صدایی را نمی‌شنیدیم، خطرهایی مثل روباه و شغال برای ما پیش می‌آمد.",
+      "isTrue": true,
+      "feedback": "آفرین! گوش‌ها به ما کمک می‌کنند صدای خطرها را بشنویم.",
+      "lesson": 4,
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-10",
+      "statement": "معلّم در پایان کلاس به بچّه‌خرگوش‌ها هویج جایزه داد.",
+      "isTrue": true,
+      "feedback": "آفرین! بچّه‌خرگوش‌ها با خوش‌حالی هویج جایزه گرفتند.",
+      "lesson": 4,
+      "sourcePage": 25,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-11",
+      "statement": "پرنده‌های همسایه از بوی بد حنایی ناراحت بودند.",
+      "isTrue": true,
+      "feedback": "درست است! چون حنایی حمّام نمی‌رفت، همه از بوی بدش ناراحت بودند.",
+      "lesson": 4,
+      "sourcePage": 28,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-12",
+      "statement": "خال‌خالی دوست حنایی بود و برای ریختن پرهای او غصّه می‌خورد.",
+      "isTrue": true,
+      "feedback": "عالی! خال‌خالی دوست مهربان حنایی بود.",
+      "lesson": 4,
+      "sourcePage": 29,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-13",
+      "statement": "حنایی خودش با خوش‌حالی تصمیم گرفت به گودال آب برود.",
+      "isTrue": false,
+      "feedback": "آفرین! نادرست است؛ پرنده‌ها با نوک‌هایشان او را بلند کردند و در گودال آب انداختند.",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    },
+    {
+      "id": "tf-14",
+      "statement": "وقتی حنایی خودش را خوب شست، پرهایش زیبا و خوشگل شد.",
+      "isTrue": true,
+      "feedback": "آفرین! بعد از شست‌وشو دوباره زیبا و عزیز شد.",
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    }
+  ],
+  "comprehensionMcqs": [
+    {
+      "id": "mcq-1",
+      "question": "بچّه‌فیل به خرس کوچولو گفت برای جنگیدن با میکروب‌ها اوّل باید چه کار کند؟",
+      "correct": "دست‌هایش را خوب بشوید",
+      "distractors": ["چوب بزرگ بردارد", "از درخت بالا برود"],
+      "lesson": 3,
+      "sourcePage": 16,
+      "sourceType": "book"
+    },
+    {
+      "id": "mcq-2",
+      "question": "چرا خرس کوچولو روز بعد بیمار شد؟",
+      "correct": "چون با دست‌های کثیف عسل خورد",
+      "distractors": ["چون زیاد راه رفته بود", "چون با گنجشک دعوا کرد"],
+      "lesson": 3,
+      "sourcePage": 17,
+      "sourceType": "book"
+    },
+    {
+      "id": "mcq-3",
+      "question": "در حکایت «راه سلامتی»، چرا پزشک بی‌کار مانده بود؟",
+      "correct": "چون مردم به سفارش‌های پیامبر(ص) عمل می‌کردند و سالم بودند",
+      "distractors": ["چون مردم به سفر رفته بودند", "چون دارویی نداشت"],
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "mcq-4",
+      "question": "طبق سفارش پیامبر گرامی(ص)، چه زمانی باید دست از غذا بکشیم؟",
+      "correct": "پیش از سیر شدن",
+      "distractors": ["وقتی خیلی پرخوری کردیم", "قبل از گرسنه شدن"],
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    },
+    {
+      "id": "mcq-5",
+      "question": "در «مدرسه‌ی خرگوش‌ها»، کدام خرگوش از خطر روباه‌ها و شغال‌ها گفت؟",
+      "correct": "خاکستری",
+      "distractors": ["پشمالو", "برفی"],
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "mcq-6",
+      "question": "کدام خرگوش گفت با گوش از صدای پرنده‌ها و سرود خواندن بچّه‌ها لذّت می‌بریم؟",
+      "correct": "برفی",
+      "distractors": ["دُم‌پنبه‌ای", "چشم‌قرمزی"],
+      "lesson": 4,
+      "sourcePage": 24,
+      "sourceType": "book"
+    },
+    {
+      "id": "mcq-7",
+      "question": "چرا پرهای حنایی کم‌کم شروع به ریختن کرد؟",
+      "correct": "چون حمّام نمی‌رفت و پرهایش پر از گرد و خاک بود",
+      "distractors": ["چون زمستان شده بود", "چون غذای کمی می‌خورد"],
+      "lesson": 4,
+      "sourcePage": 29,
+      "sourceType": "book"
+    },
+    {
+      "id": "mcq-8",
+      "question": "پرنده‌های همسایه برای کمک به حنایی چه نقشه‌ای کشیدند؟",
+      "correct": "او را با نوک‌هایشان بلند کردند و در گودال آب انداختند",
+      "distractors": ["او را از جنگل بیرون کردند", "برایش لانه ساختند"],
+      "lesson": 4,
+      "sourcePage": 30,
+      "sourceType": "book"
+    },
+    {
+      "id": "mcq-9",
+      "question": "شاعر شعر «ستاره» در خواب دو ستاره‌ی اوّل را به چه کسانی داد؟",
+      "correct": "بابا و مادر",
+      "distractors": ["خواهر و برادر", "معلّم و دوستش"],
+      "lesson": 3,
+      "sourcePage": 22,
+      "sourceType": "book"
+    },
+    {
+      "id": "mcq-10",
+      "question": "حکایت «راه سلامتی» از کدام کتاب بازنویسی شده است؟",
+      "correct": "گلستان سعدی",
+      "distractors": ["شاهنامه‌ی فردوسی", "مثنوی معنوی"],
+      "lesson": 3,
+      "sourcePage": 21,
+      "sourceType": "book"
+    }
+  ],
+  "soundRadar": [
+    {
+      "id": "snd-1",
+      "label": "صدای پرندگان در باغ",
+      "sceneTitle": "باغِ پر از پرنده",
+      "soundCue": "جیک‌جیکِ پرنده‌ها روی شاخه‌ی درخت",
+      "audioUrl": "/assets/sounds/birds.mp3",
+      "icon": "🐦",
+      "category": "calm",
+      "contrastPair": "سکوت و آرامش",
+      "hint": "صدای آواز پرنده‌ها روی درخت آرامش‌بخش و لذّت‌بخش است.",
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "snd-2",
+      "label": "بوق بلند کامیون",
+      "sceneTitle": "خیابان و کامیون بزرگ",
+      "soundCue": "بووووقِ بلند و ناگهانی کامیون در خیابان!",
+      "audioUrl": "/assets/sounds/truck-horn.mp3",
+      "icon": "🚚",
+      "category": "annoying",
+      "contrastPair": "شلوغی و سر و صدا",
+      "hint": "بوق بلند و ناگهانی کامیون گوش را آزار می‌دهد.",
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "snd-3",
+      "label": "لالایی مادر",
+      "sceneTitle": "مادر کنار گهواره‌ی نوزاد",
+      "soundCue": "لالا لالا... صدای لالایی آرام مادر کنار گهواره",
+      "audioUrl": "/assets/sounds/lullaby.mp3",
+      "icon": "🌙",
+      "category": "calm",
+      "contrastPair": "سکوت و آرامش",
+      "hint": "لالایی آرام مادر کنار گهواره آرامش‌بخش و دلنشین است.",
+      "sourcePage": 26,
+      "sourceType": "book"
+    },
+    {
+      "id": "snd-4",
+      "label": "همهمه‌ی بچّه‌ها در کلاس",
+      "sceneTitle": "کلاسِ پر سر و صدا",
+      "soundCue": "داد و فریاد و شلوغی بیش‌ازحدِ بچّه‌ها در کلاس!",
+      "audioUrl": "/assets/sounds/classroom.mp3",
+      "icon": "📢",
+      "category": "annoying",
+      "contrastPair": "شلوغی (مخالفِ سکوت)",
+      "hint": "داد و فریاد و شلوغی کلاس مخالفِ سکوت و آزاردهنده است.",
+      "sourcePage": 26,
+      "sourceType": "book"
+    }
+  ],
+  "starPoem": {
+    "title": "ستاره",
+    "poet": "ناصر کشاورز",
+    "sourcePage": 22,
+    "fullText": "باد آسمان را / دیشب تکان داد / سه تا ستاره / در دستم افتاد / بودند آن‌ها / بسیار زیبا / یک دانه‌اش را / دادم به بابا / آن دیگری را / دادم به مادر / دیدم که مانده / یک دانه دیگر / آن را به بالا / پرتاب کردم / این کارها را / در خواب کردم.",
+    "deliveries": [
+      {
+        "id": "star-1",
+        "step": 1,
+        "verse": "بودند آن‌ها بسیار زیبا / یک دانه‌اش را دادم به ...",
+        "targetId": "baba",
+        "targetLabel": "بابا",
+        "targetEmoji": "👨",
+        "speech": "یک دانه‌اش را دادم به بابا!"
+      },
+      {
+        "id": "star-2",
+        "step": 2,
+        "verse": "آن دیگری را دادم به ...",
+        "targetId": "madar",
+        "targetLabel": "مادر",
+        "targetEmoji": "👩",
+        "speech": "آن دیگری را دادم به مادر!"
+      },
+      {
+        "id": "star-3",
+        "step": 3,
+        "verse": "دیدم که مانده یک دانه دیگر / آن را به بالا پرتاب کردم...",
+        "targetId": "sky",
+        "targetLabel": "آسمان (بالا)",
+        "targetEmoji": "🌌",
+        "speech": "آن را به بالا پرتاب کردم! این کارها را در خواب کردم!"
+      }
+    ]
+  },
+  "roomDecorItems": [
+    {
+      "id": "toy-woody-hat",
+      "name": "کلاه کلانتر وودی",
+      "emoji": "🤠",
+      "unlockStation": "station1",
+      "defaultX": 22,
+      "defaultY": 62
+    },
+    {
+      "id": "toy-train",
+      "name": "قطار چوبی کلمات",
+      "emoji": "🚂",
+      "unlockStation": "station1",
+      "defaultX": 74,
+      "defaultY": 76
+    },
+    {
+      "id": "toy-buzz-rocket",
+      "name": "موشک باز لایت‌یر",
+      "emoji": "🚀",
+      "unlockStation": "station2",
+      "defaultX": 78,
+      "defaultY": 30
+    },
+    {
+      "id": "toy-slinky",
+      "name": "اسلینکی فنری",
+      "emoji": "🐶",
+      "unlockStation": "station2",
+      "defaultX": 46,
+      "defaultY": 74
+    },
+    {
+      "id": "toy-alien-claw",
+      "name": "آدم‌فضایی چنگک",
+      "emoji": "👽",
+      "unlockStation": "station3",
+      "defaultX": 30,
+      "defaultY": 34
+    },
+    {
+      "id": "toy-carrot-basket",
+      "name": "سبد هویج خرگوش‌ها",
+      "emoji": "🥕",
+      "unlockStation": "station4",
+      "defaultX": 60,
+      "defaultY": 72
+    },
+    {
+      "id": "toy-rabbit-desk",
+      "name": "میز کلاس خرگوش‌ها",
+      "emoji": "🪑",
+      "unlockStation": "station4",
+      "defaultX": 34,
+      "defaultY": 76
+    },
+    {
+      "id": "toy-star-lamp",
+      "name": "ستاره‌ی شب‌خواب",
+      "emoji": "⭐",
+      "unlockStation": "free",
+      "defaultX": 50,
+      "defaultY": 24
+    }
+  ]
+}

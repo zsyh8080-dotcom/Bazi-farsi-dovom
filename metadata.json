@@ -1,0 +1,6 @@
+{
+  "name": "شبِ جعبه‌ی اسباب‌بازی",
+  "description": "بازی آموزشی تعاملی فارسی دوم دبستان (درس سوم و چهارم: خرس کوچولو و مدرسه‌ی خرگوش‌ها) در اتاق اسباب‌بازی‌ها",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
