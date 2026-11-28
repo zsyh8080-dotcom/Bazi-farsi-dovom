@@ -154,10 +154,146 @@
   animation: flashlightPulse 1.15s ease-in-out infinite;
 }
 
+/* Comfortable Grade 2 Persian Reading Typography (clear diacritics & generous line spacing) */
+.reading-text {
+  font-family: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 2.05;
+  letter-spacing: 0;
+}
+
+/* Accessible minimum 44x44 touch target for children's fingers */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Glossy diagonal sheen sweep for primary toy CTA buttons */
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(130%) skewX(-22deg);
+  }
+  38%, 100% {
+    transform: translateX(-180%) skewX(-22deg);
+  }
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 46%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: sheenSweep 3.8s ease-in-out infinite;
+}
+
+/* Gently drifting bedroom wallpaper clouds */
+@keyframes cloudsDriftSlow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(100vw + 240px));
+  }
+}
+
+@keyframes cloudsDriftMed {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(100vw + 280px));
+  }
+}
+
+.ambient-cloud-slow {
+  animation: cloudsDriftSlow 46s linear infinite;
+}
+
+.ambient-cloud-med {
+  animation: cloudsDriftMed 34s linear infinite;
+  animation-delay: -16s;
+}
+
+/* Tactile painted wooden alphabet block surface */
+.wood-block-surface {
+  background-image:
+    repeating-linear-gradient(
+      -12deg,
+      rgba(154, 91, 37, 0.06) 0px,
+      rgba(154, 91, 37, 0.06) 3px,
+      transparent 3px,
+      transparent 11px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 42%, rgba(180, 83, 9, 0.08) 100%);
+}
+
+/* Elementary school notebook paper subtle lines for reading & writing cards */
+.notebook-paper {
+  background-color: #FFFDF5;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 29px,
+    rgba(56, 189, 248, 0.16) 29px,
+    rgba(56, 189, 248, 0.16) 30px
+  );
+}
+
+/* Deep space starfield pattern for Buzz & Rocket arenas */
+.starry-space-bg {
+  background-color: #0F172A;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(254, 240, 138, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 38% 68%, rgba(186, 230, 253, 0.8), transparent),
+    radial-gradient(2px 2px at 66% 18%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 84% 52%, rgba(190, 242, 100, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 24% 84%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 74% 82%, rgba(254, 240, 138, 0.75), transparent),
+    linear-gradient(180deg, #0F172A 0%, #1E1B4B 100%);
+}
+
+/* Golden combo streak aura */
+@keyframes comboGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(255, 209, 59, 0.75), 0 0 22px rgba(245, 158, 11, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(122, 201, 67, 0.85), 0 0 30px rgba(255, 209, 59, 0.75);
+  }
+}
+
+.combo-aura {
+  animation: comboGlow 1.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .flashlight-hint {
+    animation: none !important;
+    box-shadow: 0 0 0 4px #F59E0B !important;
+  }
+  .btn-sheen::after,
+  .ambient-cloud-slow,
+  .ambient-cloud-med,
+  .combo-aura {
+    animation: none !important;
+  }
 }
+
+

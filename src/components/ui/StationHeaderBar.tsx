@@ -79,48 +79,18 @@ export function StationHeaderBar({
   }, [tabsOpen]);
 
   return (
-    <section ref={containerRef} aria-label="نوار کنترل ایستگاه" className="relative z-20 shrink-0">
-      <div className="bg-[#FFFDF5] border-2 border-[#E2D4B7] rounded-2xl px-2.5 sm:px-3 py-1.5 shadow-sm flex flex-col gap-1.5">
-        {/* Row 1 (Top): Question Guidance Box */}
+    <section ref={containerRef} aria-label="نوار کنترل ایستگاه" className="relative z-40 shrink-0">
+      <div className="bg-[#FFFDF5]/95 border-2 border-[#E2D4B7] rounded-2xl px-2.5 sm:px-3 py-1.5 shadow-xs flex flex-col gap-1.5">
+        {/* Row 1 (Controls): Section Selector + Progress Bar + Hint & Audio */}
         <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={onSpeak ?? onPlayWoodyGuide}
-            aria-label="شنیدن صدای راهنما"
-            className="shrink-0 focus:outline-none hover:scale-105 transition-transform"
-          >
-            <CharacterAvatar character={character} mood={mood} size={52} />
-          </button>
-
-          <div className="flex-1 min-w-0 text-right px-1">
-            <p className="text-xs sm:text-sm font-bold text-[#1E293B] leading-snug">
-              <HighlightedText text={message} compact />
-            </p>
-          </div>
-
-          {onPlayWoodyGuide && (
-            <button
-              type="button"
-              onClick={onPlayWoodyGuide}
-              aria-label="شنیدن راهنمای صوتی"
-              className="toy-btn min-h-[34px] sm:min-h-[36px] px-2.5 sm:px-3 rounded-xl bg-[#FFD13B] hover:bg-[#F5C21B] text-[#1E293B] border-b-[3px] border-[#CA8A04] font-black text-[11px] sm:text-xs flex items-center gap-1 whitespace-nowrap shrink-0"
-            >
-              <Volume2 className="w-3.5 h-3.5 shrink-0" />
-              <span>صدا</span>
-            </button>
-          )}
-        </div>
-
-        {/* Row 2 (Bottom): Collapsible Section Selector next to Step Counter & Progress + «راهنما» Button */}
-        <div className="flex items-center justify-between gap-1.5 sm:gap-2 pt-1.5 border-t border-[#EFE5D1]">
-          <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0 overflow-hidden">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
             {tabs && tabs.length > 0 && activeTab && (
               <button
                 type="button"
                 onClick={() => setTabsOpen((prev) => !prev)}
                 aria-expanded={tabsOpen}
                 aria-label="باز و بسته کردن فهرست بخش‌های ایستگاه"
-                className={`min-h-[34px] sm:min-h-[36px] max-w-[168px] sm:max-w-none px-2.5 sm:px-3 rounded-xl font-black text-xs sm:text-sm text-white flex items-center gap-1 shadow-xs transition-transform active:scale-95 shrink-0 ${
+                className={`min-h-[38px] max-w-[175px] sm:max-w-none px-2.5 sm:px-3 rounded-xl font-black text-xs sm:text-sm text-white flex items-center gap-1 shadow-xs transition-transform active:scale-95 shrink-0 ${
                   activeTab.activeBg ?? 'bg-[#E8453C]'
                 }`}
               >
@@ -134,14 +104,14 @@ export function StationHeaderBar({
               </button>
             )}
 
-            {/* Step Counter + Progress directly beside the section button (never overflows on 360px phones) */}
-            <div className="flex items-center gap-1.5 flex-1 max-w-[190px] min-w-0">
-              <span className="text-[11px] sm:text-xs font-black text-slate-600 whitespace-nowrap tabular-nums shrink-0">
+            {/* Step Counter + Progress */}
+            <div className="flex items-center gap-1.5 flex-1 max-w-[200px] min-w-0">
+              <span className="text-xs font-black text-slate-700 whitespace-nowrap tabular-nums shrink-0">
                 {toPersianNumber(stepNum)}/{toPersianNumber(safeTotal)}
               </span>
               {safeTotal > 6 ? (
                 <div
-                  className="flex-1 min-w-[28px] h-2.5 rounded-full bg-slate-200 border border-slate-300 overflow-hidden"
+                  className="flex-1 min-w-[28px] h-2 rounded-full bg-slate-200 border border-slate-300 overflow-hidden"
                   role="progressbar"
                   aria-valuenow={stepNum}
                   aria-valuemin={1}
@@ -185,22 +155,50 @@ export function StationHeaderBar({
             </div>
           </div>
 
-          {/* Hint Button: «راهنما» */}
-          {onRequestHint && (
-            <button
-              type="button"
-              onClick={onRequestHint}
-              aria-label="روشن کردن راهنمای سوال"
-              className={`toy-btn min-h-[34px] sm:min-h-[36px] px-2.5 sm:px-3 rounded-xl border-b-[3px] font-extrabold text-[11px] sm:text-xs flex items-center gap-1 whitespace-nowrap shrink-0 ${
-                hintActive
-                  ? 'bg-[#FFD13B] text-[#1E293B] border-[#CA8A04]'
-                  : 'bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border-[#F59E0B]'
-              }`}
-            >
-              <Lightbulb className="w-3.5 h-3.5 shrink-0" />
-              <span>{hintActive ? 'روشن شد!' : 'راهنما'}</span>
-            </button>
-          )}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {onRequestHint && (
+              <button
+                type="button"
+                onClick={onRequestHint}
+                aria-label="روشن کردن راهنمای سوال"
+                className={`toy-btn min-w-[38px] min-h-[38px] px-2.5 rounded-xl border-b-[3px] font-extrabold text-xs flex items-center justify-center gap-1 whitespace-nowrap shrink-0 ${
+                  hintActive
+                    ? 'bg-[#FFD13B] text-[#0F172A] border-[#CA8A04]'
+                    : 'bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#78350F] border-[#F59E0B]'
+                }`}
+              >
+                <Lightbulb className="w-3.5 h-3.5 shrink-0" />
+                <span>{hintActive ? 'بعدی' : 'راهنما'}</span>
+              </button>
+            )}
+
+            {onPlayWoodyGuide && (
+              <button
+                type="button"
+                onClick={onPlayWoodyGuide}
+                aria-label="شنیدن راهنمای صوتی"
+                className="toy-btn min-w-[38px] min-h-[38px] px-2.5 rounded-xl bg-[#FFD13B] hover:bg-[#F5C21B] text-[#0F172A] border-b-[3px] border-[#CA8A04] font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap shrink-0"
+              >
+                <Volume2 className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline">گوش کن</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Row 2 (Compact Guidance Strip): Character Avatar + Concise Prompt */}
+        <div className="flex items-center gap-2 pt-1 border-t border-[#EFE5D1]">
+          <button
+            type="button"
+            onClick={onSpeak ?? onPlayWoodyGuide}
+            aria-label="شنیدن صدای راهنما"
+            className="shrink-0 focus:outline-none hover:scale-105 transition-transform"
+          >
+            <CharacterAvatar character={character} mood={mood} size={36} />
+          </button>
+          <p className="flex-1 min-w-0 text-right text-xs sm:text-sm font-bold text-[#1E293B] leading-snug line-clamp-2">
+            <HighlightedText text={message} compact />
+          </p>
         </div>
       </div>
 
@@ -211,8 +209,8 @@ export function StationHeaderBar({
             initial={{ opacity: 0, y: -6, scaleY: 0.94 }}
             animate={{ opacity: 1, y: 0, scaleY: 1 }}
             exit={{ opacity: 0, y: -6, scaleY: 0.94 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute top-full inset-x-0 mt-1.5 z-30 origin-top bg-[#FFFDF5] border-2 border-[#D4A373] rounded-2xl p-3 shadow-xl"
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="absolute top-full inset-x-0 mt-1.5 z-50 origin-top bg-[#FFFDF5] border-2 border-[#D4A373] rounded-2xl p-3 shadow-xl"
           >
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">

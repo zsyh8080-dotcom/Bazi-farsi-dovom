@@ -21,6 +21,7 @@ const NEURAL_CACHE_DIR = path.join(VOICES_DIR, 'neural-cache');
 let cachedClient: GoogleGenAI | null = null;
 let cachedApiKey = '';
 let geminiQuotaCooldownUntil = 0;
+let lastGeminiError: string | null = null;
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim() ?? '';
@@ -168,6 +169,7 @@ async function synthesizeWithGeminiRetry(
           ? Number((err as { status?: number }).status)
           : 500;
       const msg = err instanceof Error ? err.message : String(err);
+      lastGeminiError = `[${model}] HTTP ${status}: ${msg.slice(0, 240)}`;
       if (status === 429 && (msg.includes('GenerateRequestsPerDay') || msg.includes('RESOURCE_EXHAUSTED'))) {
         quotaExhaustedCount++;
       }
@@ -208,8 +210,8 @@ async function runWithConcurrencyLimit<T>(fn: () => Promise<T>): Promise<T> {
 
 function sanitizeClipId(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
-  const cleaned = raw.trim().replace(/^woody_guide_/, 'guide_');
-  if (!/^[a-z0-9_]+$/i.test(cleaned)) return null;
+  const cleaned = raw.trim().replace(/^\/+/, '').replace(/\.mp3$/i, '').replace(/^woody_guide_/, 'guide_');
+  if (!/^(?:items\/)?[a-z0-9_-]+$/i.test(cleaned)) return null;
   return cleaned;
 }
 
@@ -233,6 +235,7 @@ async function startServer() {
       geminiConfigured: true,
       model: TTS_MODEL,
       geminiQuotaActive: Date.now() >= geminiQuotaCooldownUntil && Boolean(getGeminiClient()),
+      lastGeminiError,
     });
   });
 
@@ -242,6 +245,8 @@ async function startServer() {
     const slow = Boolean(req.body?.slow);
     const cacheOnly = Boolean(req.body?.cacheOnly);
     const clipId = sanitizeClipId(req.body?.clipId);
+    const styleOverride =
+      typeof req.body?.styleOverride === 'string' ? req.body.styleOverride.trim().slice(0, 320) : '';
 
     if (!rawText || rawText.length > 900) {
       res.status(400).json({ error: 'INVALID_TEXT' });
@@ -249,7 +254,9 @@ async function startServer() {
     }
 
     const preparedText = preparePersianForTts(rawText);
-    const { voiceName, style } = getCharacterVoiceConfig(character, slow);
+    const voiceCfg = getCharacterVoiceConfig(character, slow);
+    const voiceName = voiceCfg.voiceName;
+    const style = styleOverride || voiceCfg.style;
     const cacheHash = crypto
       .createHash('sha256')
       .update(`${TTS_MODEL}|${voiceName}|${style}|${preparedText}`)

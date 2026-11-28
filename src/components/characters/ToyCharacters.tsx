@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, ChevronUp, Volume2 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Volume2 } from 'lucide-react';
 
 export type CharacterId = 'woody' | 'buzz' | 'jessie' | 'alien' | 'slinky' | 'rex' | 'hamm';
 export type CharacterMood = 'idle' | 'talking' | 'happy' | 'hint';
@@ -66,29 +66,51 @@ function ToyPortrait({
   className = '',
 }: CharacterProps & { character: CharacterId }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const moodRing = laserActive
     ? 'ring-4 ring-[#7AC943] border-[#3F7D18] shadow-[0_0_18px_rgba(122,201,67,0.55)]'
     : mood === 'happy'
       ? 'ring-4 ring-[#FFD13B] border-[#F59E0B] shadow-[0_0_18px_rgba(255,209,59,0.55)]'
       : mood === 'talking'
-        ? 'ring-4 ring-[#4AA9E6] border-[#2B7FBE] shadow-[0_0_16px_rgba(74,169,230,0.5)]'
+        ? 'ring-4 ring-[#4AA9E6] border-[#2B7FBE] shadow-[0_0_16px_rgba(74,169,230,0.55)]'
         : mood === 'hint'
           ? 'ring-4 ring-[#F59E0B] border-[#B45309] shadow-[0_0_16px_rgba(245,158,11,0.5)]'
           : 'border-[#F59E0B]/90 ring-2 ring-white/80 shadow-lg';
 
+  const portraitAnimate = shouldReduceMotion
+    ? { y: 0, scale: 1 }
+    : stretchSpring
+      ? { scaleX: [1, 1.14, 0.96, 1.06], scaleY: [1, 0.92, 1.04, 0.96] }
+      : mood === 'happy'
+        ? { y: [0, -7, 0, -4, 0], scale: [1, 1.08, 0.98, 1.05, 1], rotate: [0, -3, 3, 0] }
+        : mood === 'talking'
+          ? {
+              y: [0, -2.5, 0],
+              scaleX: [1, 1.04, 0.98, 1],
+              scaleY: [1, 0.97, 1.03, 1],
+              rotate: [0, -1.6, 1.6, 0],
+            }
+          : mood === 'hint'
+            ? { rotate: [0, -3, 3, 0], scale: 1.03 }
+            : { y: 0, scale: 1, scaleX: 1, scaleY: 1, rotate: 0 };
+
+  const portraitTransition = shouldReduceMotion
+    ? { duration: 0.1 }
+    : stretchSpring
+      ? { duration: 0.48, ease: 'easeInOut' as const }
+      : mood === 'talking'
+        ? { duration: 0.72, repeat: Infinity, ease: 'easeInOut' as const }
+        : mood === 'happy'
+          ? { duration: 0.65, ease: 'easeOut' as const }
+          : mood === 'hint'
+            ? { duration: 0.42, ease: 'easeInOut' as const }
+            : { type: 'spring' as const, stiffness: 280, damping: 18 };
+
   return (
     <motion.div
-      animate={
-        stretchSpring
-          ? { scaleX: 1.08, scaleY: 0.95 }
-          : mood === 'happy'
-            ? { y: -4, scale: 1.05 }
-            : mood === 'talking'
-              ? { scale: 1.03 }
-              : { y: 0, scale: 1, scaleX: 1, scaleY: 1 }
-      }
-      transition={{ type: 'spring', stiffness: 280, damping: 18 }}
+      animate={portraitAnimate}
+      transition={portraitTransition}
       style={{ width: size, height: size }}
       className={`relative rounded-2xl overflow-hidden border-[3.5px] bg-[#E0F2FE] shrink-0 ${moodRing} ${className}`}
     >
@@ -111,12 +133,29 @@ function ToyPortrait({
           className={`block w-full h-full select-none pointer-events-none ${CHARACTER_IMG_FIT[character]}`}
         />
       )}
+
+      {/* Animated live speech wave badge when character is actively talking */}
+      {mood === 'talking' && !shouldReduceMotion && (
+        <div
+          className="pointer-events-none absolute bottom-1 left-1 px-1.5 py-0.5 rounded-full bg-[#0284C7]/90 border border-white/80 flex items-end gap-[2px] h-4 shadow-sm"
+          aria-hidden="true"
+        >
+          {[0, 0.15, 0.3].map((delay, i) => (
+            <motion.span
+              key={i}
+              animate={{ scaleY: [0.35, 1, 0.45] }}
+              transition={{ duration: 0.5, delay, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-[2.5px] h-2.5 bg-[#FEF08A] rounded-full origin-bottom"
+            />
+          ))}
+        </div>
+      )}
     </motion.div>
   );
 }
 
 /**
- * Full-bleed Hub Station Artwork showing official duo/character images cleanly filling the entire frame.
+ * Full-bleed authentic Toy Story character cover artwork for the 4 Hub station cards.
  */
 export function StationDuoArtwork({
   stationId,
@@ -140,37 +179,35 @@ export function StationDuoArtwork({
 
   if (stationId === 'station2') {
     return (
-      <div className={`relative w-full h-full overflow-hidden grid grid-cols-2 bg-[#EDE9FE] ${className}`}>
-        <img
-          src="/assets/characters/buzz.webp"
-          alt="باز لایت‌یر"
-          loading="eager"
-          className="block w-full h-full object-cover object-[50%_15%] select-none pointer-events-none border-l-2 border-white/80"
-        />
-        <img
-          src="/assets/characters/slinky.webp"
-          alt="اسلینکی داگ"
-          loading="eager"
-          className="block w-full h-full object-cover object-[50%_30%] select-none pointer-events-none"
-        />
+      <div className={`relative w-full h-full grid grid-cols-2 overflow-hidden bg-[#EDE9FE] ${className}`}>
+        <div className="relative h-full overflow-hidden border-l-2 border-white/70">
+          <img
+            src="/assets/characters/buzz.webp"
+            alt="باز لایت‌یر"
+            loading="eager"
+            className="block w-full h-full object-cover object-top select-none pointer-events-none"
+          />
+        </div>
+        <div className="relative h-full overflow-hidden">
+          <img
+            src="/assets/characters/slinky.webp"
+            alt="اسلینکی داگ"
+            loading="eager"
+            className="block w-full h-full object-cover object-[50%_38%] select-none pointer-events-none"
+          />
+        </div>
       </div>
     );
   }
 
   if (stationId === 'station3') {
     return (
-      <div className={`relative w-full h-full overflow-hidden grid grid-cols-2 bg-[#ECFCCB] ${className}`}>
+      <div className={`relative w-full h-full overflow-hidden bg-[#ECFCCB] ${className}`}>
         <img
           src="/assets/characters/alien.webp"
-          alt="آدم‌فضایی‌ها"
+          alt="آدم‌فضایی‌های سبز"
           loading="eager"
-          className="block w-full h-full object-cover object-[50%_25%] select-none pointer-events-none border-l-2 border-white/80"
-        />
-        <img
-          src="/assets/characters/buzz.webp"
-          alt="باز لایت‌یر"
-          loading="eager"
-          className="block w-full h-full object-cover object-[50%_15%] select-none pointer-events-none"
+          className="block w-full h-full object-cover object-center select-none pointer-events-none"
         />
       </div>
     );
@@ -182,7 +219,7 @@ export function StationDuoArtwork({
         src="/assets/characters/rex.webp"
         alt="رکس دایناسور"
         loading="eager"
-        className="block w-full h-full object-cover object-[50%_16%] select-none pointer-events-none"
+        className="block w-full h-full object-cover object-[50%_20%] select-none pointer-events-none"
       />
     </div>
   );
@@ -259,8 +296,6 @@ export function CharacterGuideBar({
   onPlayWoodyGuide?: () => void;
   actionSlot?: React.ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-
   const handlePrimaryVoice = () => {
     if (onPlayWoodyGuide) {
       onPlayWoodyGuide();
@@ -271,33 +306,19 @@ export function CharacterGuideBar({
 
   return (
     <div className="relative z-20 shrink-0">
-      <div className="flex items-center justify-between gap-2 bg-[#FFFDF5] border-2 border-[#E2D4B7] rounded-2xl px-2.5 sm:px-3 py-1.5 shadow-sm">
+      <div className="flex items-center justify-between gap-2 bg-[#FFFDF5]/95 border-2 border-[#E2D4B7] rounded-2xl px-2.5 sm:px-3 py-1.5 shadow-xs">
         <button
           type="button"
-          onClick={onSpeak ?? onPlayWoodyGuide}
+          onClick={handlePrimaryVoice}
           aria-label={`شنیدن صدای ${CHARACTER_NAMES[character]}`}
           className="shrink-0 focus:outline-none hover:scale-105 transition-transform"
         >
-          <CharacterAvatar character={character} mood={mood} size={50} />
+          <CharacterAvatar character={character} mood={mood} size={40} />
         </button>
 
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          aria-label={open ? 'بستن متن راهنمای منو' : 'باز کردن متن راهنمای منو'}
-          className="flex-1 min-w-0 text-right flex items-center justify-between gap-2 py-1 px-2 rounded-xl hover:bg-[#FAF3E0]/80 transition-colors"
-        >
-          <span className="text-xs sm:text-sm font-black text-[#1E293B] flex items-center gap-1.5">
-            <span className="text-[#2B7FBE]">{CHARACTER_NAMES[character]}</span>
-            <span className="text-slate-400">·</span>
-            <span>راهنمای منو</span>
-          </span>
-          <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-black text-[#92400E] bg-[#FEF3C7] border border-[#F59E0B]/40 rounded-lg px-2 py-0.5">
-            <span>{open ? 'ببند' : 'مشاهده متن'}</span>
-            {open ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-          </span>
-        </button>
+        <p className="flex-1 min-w-0 text-right text-xs sm:text-sm font-extrabold text-[#1E293B] leading-snug line-clamp-2 sm:line-clamp-1">
+          {message}
+        </p>
 
         <div className="flex items-center gap-1.5 shrink-0">
           {actionSlot}
@@ -305,50 +326,15 @@ export function CharacterGuideBar({
             <button
               type="button"
               onClick={handlePrimaryVoice}
-              aria-label="شنیدن راهنمای صوتی وودی"
-              className="toy-btn min-h-[34px] px-2.5 sm:px-3 rounded-xl bg-[#FFD13B] hover:bg-[#F5C21B] text-[#1E293B] border-b-[3px] border-[#CA8A04] font-black text-xs flex items-center gap-1 whitespace-nowrap"
+              aria-label="شنیدن راهنمای صوتی"
+              className="toy-btn min-w-[38px] min-h-[38px] px-2.5 rounded-xl bg-[#FFD13B] hover:bg-[#F5C21B] text-[#0F172A] border-b-[3px] border-[#CA8A04] font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"
             >
-              <Volume2 className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">راهنمای وودی</span>
-              <span className="sm:hidden">صدا</span>
+              <Volume2 className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline">گوش کن</span>
             </button>
           )}
         </div>
       </div>
-
-      {/* Collapsible Slide-Down Drawer (کشویی) showing full menu guide text */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -6, scaleY: 0.94 }}
-            animate={{ opacity: 1, y: 0, scaleY: 1 }}
-            exit={{ opacity: 0, y: -6, scaleY: 0.94 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute top-full inset-x-0 mt-1.5 z-30 origin-top bg-[#FFFDF5] border-2 border-[#D4A373] rounded-2xl p-3.5 shadow-xl"
-          >
-            <div className="flex items-start gap-2.5">
-              <CharacterAvatar character={character} mood={mood} size={64} />
-              <div className="flex-1 text-right">
-                <span className="text-xs font-black text-[#2B7FBE] block mb-1">
-                  {CHARACTER_NAMES[character]}
-                </span>
-                <p className="text-sm sm:text-base font-bold text-[#1E293B] leading-relaxed">
-                  {message}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center justify-end gap-2 mt-2.5 pt-2 border-t border-[#EFE5D1]">
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="min-h-[32px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs"
-              >
-                بستن
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

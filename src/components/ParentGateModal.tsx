@@ -18,6 +18,7 @@ const SKILL_LABELS: Array<{ key: SkillKey; label: string }> = [
   { key: 'tanvin', label: 'تنوین «ـاً»' },
   { key: 'dictation', label: 'دیکته‌ی مکعبی' },
   { key: 'comprehension', label: 'داستان و درک مطلب' },
+  { key: 'reading', label: 'بلندخوانی (قرائت)' },
 ];
 
 export function ParentGateModal() {
@@ -27,6 +28,7 @@ export function ParentGateModal() {
     childName,
     setChildName,
     stationStars,
+    subSectionProgress,
     skillStats,
     savedSentences,
     missedWords,
@@ -119,6 +121,13 @@ export function ParentGateModal() {
     { id: 'station4' as const, label: 'ایستگاه ۴: دیکته‌ی چوبی، داستان‌ها و شعر' },
   ];
 
+  const rexSubSections = [
+    { key: 'station4:dictation', label: 'دیکته' },
+    { key: 'station4:stories', label: 'قصه و درک مطلب' },
+    { key: 'station4:radar', label: 'رادار صداها' },
+    { key: 'station4:poem', label: 'شعر ستاره' },
+  ];
+
   return (
     <div
       className="fixed inset-0 z-50 bg-slate-900/65 flex items-center justify-center p-4"
@@ -157,7 +166,7 @@ export function ParentGateModal() {
         {!unlocked ? (
           /* Two-digit Math Gate */
           <form onSubmit={handleUnlock} className="py-6 flex flex-col items-center gap-4 text-center">
-            <p className="text-base font-bold text-slate-600">
+            <p className="text-base font-bold text-slate-700">
               برای ورود به گزارش پیشرفت و مدیریت دیکته، حاصل این جمع دو رقمی را وارد کنید:
             </p>
             <div
@@ -190,7 +199,7 @@ export function ParentGateModal() {
 
             <button
               type="submit"
-              className="toy-btn min-h-[56px] px-8 rounded-2xl bg-[#4AA9E6] hover:bg-[#3895D3] text-white border-b-4 border-[#1D6DA4] font-black text-base"
+              className="toy-btn min-h-[56px] px-8 rounded-2xl bg-[#4AA9E6] hover:bg-[#3895D3] text-[#0F172A] border-b-4 border-[#1D6DA4] font-black text-base"
             >
               ورود به بخش والدین
             </button>
@@ -201,8 +210,8 @@ export function ParentGateModal() {
             {/* Child Name Personalization */}
             <section>
               <h3 className="text-lg font-black text-[#1E293B] mb-2 flex items-center gap-2">
-                <User className="w-5 h-5 text-[#2B7FBE]" />
-                <span>نام کودک (برای تشویق شخصی‌سازی‌شده)</span>
+                <User className="w-5 h-5 text-[#0369A1]" />
+                <span>نام کودک (ذخیره‌شده روی دستگاه)</span>
               </h3>
               <form onSubmit={handleSaveName} className="flex flex-wrap gap-2">
                 <input
@@ -215,16 +224,16 @@ export function ParentGateModal() {
                 />
                 <button
                   type="submit"
-                  className="toy-btn min-h-[46px] px-5 rounded-xl bg-[#4AA9E6] hover:bg-[#3895D3] text-white border-b-4 border-[#1D6DA4] font-black text-sm"
+                  className="toy-btn min-h-[46px] px-5 rounded-xl bg-[#4AA9E6] hover:bg-[#3895D3] text-[#0F172A] border-b-4 border-[#1D6DA4] font-black text-sm"
                 >
                   {nameSaved ? 'ذخیره شد ✓' : 'ذخیره نام'}
                 </button>
               </form>
             </section>
 
-            {/* Station Stars Report */}
+            {/* Station Stars Report + Station 4 Sub-section breakdown */}
             <section className="pt-4 border-t-2 border-dashed border-[#E2D4B7]">
-              <h3 className="text-lg font-black text-[#1E293B] mb-3">گزارش ستاره‌های ایستگاه‌ها</h3>
+              <h3 className="text-lg font-black text-[#1E293B] mb-3">گزارش پیشرفت ایستگاه‌ها</h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {stationRows.map((row) => {
@@ -251,32 +260,71 @@ export function ParentGateModal() {
                   );
                 })}
               </div>
+
+              <div className="mt-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-2xl p-3">
+                <p className="text-xs font-black text-slate-700 mb-2">
+                  وضعیت ۴ زیربخش مستقل ایستگاه ۴ (رکس):
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {rexSubSections.map((sub) => {
+                    const done = Boolean(subSectionProgress[sub.key]);
+                    return (
+                      <span
+                        key={sub.key}
+                        className={`px-2.5 py-1 rounded-xl text-xs font-extrabold border ${
+                          done
+                            ? 'bg-[#ECFCCB] text-[#3F6212] border-[#84CC16]'
+                            : 'bg-white text-slate-500 border-slate-200'
+                        }`}
+                      >
+                        {done ? '✓ ' : '○ '}
+                        {sub.label}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
             </section>
 
-            {/* Skill-by-Skill Accuracy */}
+            {/* 3-State Skill-by-Skill Report: First Try / With Hint / Needs Review */}
             <section className="pt-4 border-t-2 border-dashed border-[#E2D4B7]">
-              <h3 className="text-lg font-black text-[#1E293B] mb-3">
-                دقّت کودک در هر مهارت آموزشی
+              <h3 className="text-lg font-black text-[#1E293B] mb-1">
+                گزارش سه‌حالته‌ی مهارت‌های آموزشی
               </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <p className="text-xs font-bold text-slate-600 mb-3">
+                تفکیک «درست در تلاش اول»، «حل با راهنما» و «نیاز به مرور» نشان می‌دهد کودک دقیقاً کجا به تمرین بیشتر نیاز دارد.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {SKILL_LABELS.map((item) => {
-                  const stat = skillStats[item.key] ?? { correct: 0, attempts: 0 };
-                  const pct =
-                    stat.attempts > 0 ? Math.round((stat.correct / stat.attempts) * 100) : null;
+                  const stat = skillStats[item.key] ?? {
+                    correct: 0,
+                    attempts: 0,
+                    firstTry: 0,
+                    withHint: 0,
+                    needsReview: 0,
+                  };
                   return (
                     <div
                       key={item.key}
-                      className="bg-white border border-[#E2D4B7] rounded-xl p-2.5 text-center"
+                      className="bg-white border-2 border-[#E2D4B7] rounded-2xl p-3 flex flex-col gap-1.5"
                     >
-                      <div className="text-xs font-extrabold text-slate-600 mb-1">{item.label}</div>
-                      {pct === null ? (
+                      <div className="text-xs font-black text-[#1E293B]">{item.label}</div>
+                      {stat.attempts === 0 ? (
                         <div className="text-xs font-bold text-slate-400">هنوز تمرین نشده</div>
                       ) : (
-                        <div className="text-base font-black text-[#15803D] tabular-nums">
-                          {toPersianNumber(pct)}٪
-                          <span className="block text-[10px] font-bold text-slate-500">
-                            {toPersianNumber(stat.correct)} از {toPersianNumber(stat.attempts)}
-                          </span>
+                        <div className="flex flex-col gap-1 text-[11px] font-extrabold">
+                          <div className="flex items-center justify-between text-[#15803D] bg-[#ECFCCB] rounded-lg px-2 py-0.5">
+                            <span>درست در تلاش اول</span>
+                            <span className="tabular-nums">{toPersianNumber(stat.firstTry)}</span>
+                          </div>
+                          <div className="flex items-center justify-between text-[#92400E] bg-[#FEF3C7] rounded-lg px-2 py-0.5">
+                            <span>حل با راهنما</span>
+                            <span className="tabular-nums">{toPersianNumber(stat.withHint)}</span>
+                          </div>
+                          <div className="flex items-center justify-between text-[#991B1B] bg-[#FEE2E2] rounded-lg px-2 py-0.5">
+                            <span>نیاز به مرور</span>
+                            <span className="tabular-nums">{toPersianNumber(stat.needsReview)}</span>
+                          </div>
                         </div>
                       )}
                     </div>

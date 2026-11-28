@@ -163,6 +163,49 @@ const RADAR_SOUND_FILES: Record<string, string> = {
   'snd-4': '/assets/sounds/classroom.mp3',
 };
 
+/** Static MP3 clips already baked from genuine Gemini 3.8 TTS API audio */
+const GEMINI_BAKED_CLIPS = new Set<string>([
+  'guide_hub',
+  'guide_station1_synonyms',
+  'guide_station1_punctuation',
+  'guide_station2_antonyms',
+  'guide_station2_bi',
+  'guide_station3_spelling',
+  'guide_station3_tanvin',
+  'guide_station4_dictation',
+  'guide_station4_stories',
+  'guide_station4_radar',
+  'guide_station4_poem',
+  'guide_magic_chest',
+  'woody_correct',
+  'woody_wrong',
+  'buzz_correct',
+  'buzz_wrong',
+  'buzz_hint',
+  'jessie_victory',
+  'poem_full',
+  'poem_verse_1',
+  'poem_verse_2',
+  'poem_verse_3',
+  'poem_verse_4',
+  'read_1',
+  'read_2',
+  'read_3',
+  'read_4',
+  'items/punc_punc-15',
+  'items/punc_punc-16',
+  'items/dic_dic-3',
+  'items/dic_word_dic-1',
+  'items/dic_word_dic-2',
+  'items/dic_word_dic-3',
+  'items/dic_word_dic-4',
+  'items/dic_word_dic-5',
+  'items/dic_slow_dic-1',
+  'items/dic_slow_dic-2',
+  'items/dic_slow_dic-3',
+  'items/dic_slow_dic-4',
+]);
+
 class ToySoundEngine {
   private ctx: AudioContext | null = null;
   private musicGain: GainNode | null = null;
@@ -182,7 +225,9 @@ class ToySoundEngine {
   private sfxEnabled = true;
   private voiceEnabled = true;
   private isDucking = false;
+  private musicMutedForRadar = false;
   private geminiConfigured: boolean | null = null;
+  private geminiQuotaActive = false;
   private geminiStatusPromise: Promise<boolean> | null = null;
 
   // RAM cache of decoded AudioBuffers & raw ArrayBuffers for 0ms instant replay
@@ -204,8 +249,6 @@ class ToySoundEngine {
   constructor() {
     if (typeof window !== 'undefined') {
       void this.ensureGeminiStatus();
-      // Unlock Web Audio on the very first touch/click anywhere (including silent 1-sample buffer for iOS/Samsung)
-      // so async TTS NEVER gets silently muted on mobile browsers!
       const unlock = () => {
         const ctx = this.ensureContext();
         if (ctx && !this.audioUnlocked) {
@@ -254,13 +297,20 @@ class ToySoundEngine {
     if (!this.geminiStatusPromise) {
       this.geminiStatusPromise = fetch('/api/tts/status')
         .then(async (res) => {
-          if (!res.ok) return false;
-          const data = (await res.json()) as { geminiConfigured?: boolean };
-          return Boolean(data.geminiConfigured);
+          if (!res.ok) return { configured: false, quotaActive: false };
+          const data = (await res.json()) as {
+            geminiConfigured?: boolean;
+            geminiQuotaActive?: boolean;
+          };
+          return {
+            configured: Boolean(data.geminiConfigured),
+            quotaActive: Boolean(data.geminiQuotaActive),
+          };
         })
-        .catch(() => false)
-        .then((configured) => {
+        .catch(() => ({ configured: false, quotaActive: false }))
+        .then(({ configured, quotaActive }) => {
           this.geminiConfigured = configured;
+          this.geminiQuotaActive = quotaActive;
           return configured;
         });
     }
@@ -292,6 +342,13 @@ class ToySoundEngine {
       this.ctx.resume().catch(() => {});
     }
     return this.ctx;
+  }
+
+  private applyMusicGain() {
+    if (!this.ctx || !this.musicGain) return;
+    const target =
+      !this.musicEnabled || this.musicMutedForRadar ? 0 : this.isDucking ? 0.01 : 0.06;
+    this.musicGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.06);
   }
 
   private stopVoiceChannel() {
@@ -329,6 +386,8 @@ class ToySoundEngine {
       this.activeEffectAudio.currentTime = 0;
       this.activeEffectAudio = null;
     }
+    this.musicMutedForRadar = false;
+    this.applyMusicGain();
     this.updatePlaybackState({ effectPlaying: false });
   }
 
@@ -352,10 +411,7 @@ class ToySoundEngine {
     this.sfxEnabled = opts.sfxEnabled;
     this.voiceEnabled = opts.voiceEnabled;
 
-    if (this.musicGain && this.ctx) {
-      const target = this.musicEnabled ? (this.isDucking ? 0.01 : 0.06) : 0;
-      this.musicGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.08);
-    }
+    this.applyMusicGain();
     if (this.sfxGain && this.ctx) {
       this.sfxGain.gain.setTargetAtTime(this.sfxEnabled ? 0.28 : 0, this.ctx.currentTime, 0.05);
     }
@@ -381,7 +437,15 @@ class ToySoundEngine {
       659.25, 587.33, 523.25, 0,
     ];
     this.musicTimer = window.setInterval(() => {
-      if (!this.musicEnabled || !this.ctx || this.ctx.state !== 'running' || !this.musicGain) return;
+      if (
+        !this.musicEnabled ||
+        this.musicMutedForRadar ||
+        !this.ctx ||
+        this.ctx.state !== 'running' ||
+        !this.musicGain
+      ) {
+        return;
+      }
       const freq = melody[this.noteIndex % melody.length];
       this.noteIndex++;
       if (freq <= 0) return;
@@ -412,12 +476,14 @@ class ToySoundEngine {
 
   private setDucking(duck: boolean) {
     this.isDucking = duck;
-    if (!this.ctx || !this.musicGain) return;
-    const target = this.musicEnabled ? (duck ? 0.01 : 0.06) : 0;
-    this.musicGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.08);
+    this.applyMusicGain();
   }
 
-  private playDecodedBuffer(buffer: AudioBuffer, channel: 'voice' | 'effect') {
+  private playDecodedBuffer(
+    buffer: AudioBuffer,
+    channel: 'voice' | 'effect',
+    onEnded?: () => void,
+  ) {
     const ctx = this.ensureContext();
     if (!ctx || !this.voiceGain || !this.sfxGain) return;
 
@@ -425,6 +491,9 @@ class ToySoundEngine {
       this.stopVoiceChannel();
     } else {
       this.stopEffectChannel();
+      // Completely silence BGM while environmental Sound Radar sample plays!
+      this.musicMutedForRadar = true;
+      this.applyMusicGain();
     }
 
     const source = ctx.createBufferSource();
@@ -449,6 +518,8 @@ class ToySoundEngine {
       }
       if (channel === 'effect' && this.activeEffectSource === source) {
         this.activeEffectSource = null;
+        this.musicMutedForRadar = false;
+        this.applyMusicGain();
         this.updatePlaybackState({ effectPlaying: false });
       }
       if (
@@ -459,6 +530,7 @@ class ToySoundEngine {
       ) {
         this.setDucking(false);
       }
+      onEnded?.();
     };
 
     try {
@@ -473,11 +545,11 @@ class ToySoundEngine {
     cacheKey: string,
     channel: 'voice' | 'effect',
     reqId?: number,
+    onEnded?: () => void,
   ) {
     const ctx = this.ensureContext();
     if (ctx) {
       try {
-        // decodeAudioData detaches its input ArrayBuffer, so pass a copy
         const decoded = await ctx.decodeAudioData(raw.slice(0));
         if (channel === 'voice') {
           this.voiceBufferCache.set(cacheKey, decoded);
@@ -485,7 +557,7 @@ class ToySoundEngine {
         } else {
           this.effectBufferCache.set(cacheKey, decoded);
         }
-        this.playDecodedBuffer(decoded, channel);
+        this.playDecodedBuffer(decoded, channel, onEnded);
         return;
       } catch {
         // Fall through to HTMLAudioElement if decodeAudioData fails on this browser
@@ -494,9 +566,15 @@ class ToySoundEngine {
 
     if (reqId !== undefined && reqId !== this.speechRequestId) return;
     const header = new Uint8Array(raw, 0, Math.min(4, raw.byteLength));
-    const isWav = header[0] === 0x52 && header[1] === 0x49 && header[2] === 0x46 && header[3] === 0x46;
-    const blobUrl = URL.createObjectURL(new Blob([raw], { type: isWav ? 'audio/wav' : 'audio/mpeg' }));
-    this.playAudioUrlFallback(blobUrl, channel, () => URL.revokeObjectURL(blobUrl));
+    const isWav =
+      header[0] === 0x52 && header[1] === 0x49 && header[2] === 0x46 && header[3] === 0x46;
+    const blobUrl = URL.createObjectURL(
+      new Blob([raw], { type: isWav ? 'audio/wav' : 'audio/mpeg' }),
+    );
+    this.playAudioUrlFallback(blobUrl, channel, () => {
+      URL.revokeObjectURL(blobUrl);
+      onEnded?.();
+    });
   }
 
   private playAudioUrlFallback(
@@ -506,7 +584,11 @@ class ToySoundEngine {
   ) {
     if (typeof window === 'undefined') return;
     if (channel === 'voice') this.stopVoiceChannel();
-    else this.stopEffectChannel();
+    else {
+      this.stopEffectChannel();
+      this.musicMutedForRadar = true;
+      this.applyMusicGain();
+    }
 
     const audio = new Audio(url);
     audio.volume = channel === 'effect' ? 0.92 : 0.96;
@@ -524,6 +606,8 @@ class ToySoundEngine {
       }
       if (channel === 'effect' && this.activeEffectAudio === audio) {
         this.activeEffectAudio = null;
+        this.musicMutedForRadar = false;
+        this.applyMusicGain();
         this.updatePlaybackState({ effectPlaying: false });
       }
       if (
@@ -541,7 +625,118 @@ class ToySoundEngine {
     audio.play().catch(cleanup);
   }
 
-  /** Plays real environmental audio for Station 4 Sound Radar via unlocked Web Audio for 0ms mobile reliability */
+  /**
+   * Direct offline-first playback of a static local MP3 asset in /assets/voices/
+   * without making any /api/tts server call! Falls back to TTS only if static asset is missing.
+   */
+  public playStaticVoice(
+    relativePath: string,
+    fallbackText?: string,
+    opts?: { character?: CharacterVoice; slow?: boolean; onEnded?: () => void },
+  ) {
+    if (!this.voiceEnabled || typeof window === 'undefined') {
+      opts?.onEnded?.();
+      return;
+    }
+    this.ensureContext();
+    const cleanPath = relativePath.replace(/^\/+/, '').replace(/\.mp3$/i, '');
+
+    // If this clip is not yet baked from Gemini TTS and live Gemini quota is active,
+    // upgrade it seamlessly through /api/tts (which caches the Gemini WAV & falls back to local MP3 on 429).
+    if (!GEMINI_BAKED_CLIPS.has(cleanPath) && this.geminiQuotaActive && fallbackText) {
+      this.speakViaGemini(fallbackText, {
+        character: opts?.character ?? 'narrator',
+        slow: opts?.slow,
+        clipId: cleanPath,
+        onEnded: opts?.onEnded,
+        bypassStatic: true,
+      });
+      return;
+    }
+
+    const url = `/assets/voices/${cleanPath}.mp3`;
+    const cacheKey = `static|${url}`;
+    const reqId = ++this.speechRequestId;
+
+    const decodedHit = this.voiceBufferCache.get(cacheKey);
+    if (decodedHit) {
+      this.playDecodedBuffer(decodedHit, 'voice', opts?.onEnded);
+      return;
+    }
+
+    const rawHit = this.voiceRawCache.get(cacheKey);
+    if (rawHit) {
+      void this.decodeAndPlayRaw(rawHit, cacheKey, 'voice', reqId, opts?.onEnded);
+      return;
+    }
+
+    this.stopVoiceChannel();
+    void fetch(url)
+      .then(async (res) => {
+        if (!res.ok) return null;
+        const ct = res.headers.get('content-type') ?? '';
+        if (ct.includes('text/html')) return null;
+        const buf = await res.arrayBuffer();
+        return buf.byteLength > 200 ? buf : null;
+      })
+      .then((buf) => {
+        if (reqId !== this.speechRequestId) return;
+        if (buf) {
+          this.voiceRawCache.set(cacheKey, buf);
+          void this.decodeAndPlayRaw(buf, cacheKey, 'voice', reqId, opts?.onEnded);
+        } else if (fallbackText) {
+          this.speakViaGemini(fallbackText, {
+            character: opts?.character ?? 'narrator',
+            slow: opts?.slow,
+            onEnded: opts?.onEnded,
+          });
+        } else {
+          opts?.onEnded?.();
+        }
+      })
+      .catch(() => {
+        if (reqId !== this.speechRequestId) return;
+        if (fallbackText) {
+          this.speakViaGemini(fallbackText, {
+            character: opts?.character ?? 'narrator',
+            slow: opts?.slow,
+            onEnded: opts?.onEnded,
+          });
+        } else {
+          opts?.onEnded?.();
+        }
+      });
+  }
+
+  /** Preload a static local MP3 into RAM directly without calling /api/tts */
+  public preloadStaticVoice(relativePath: string) {
+    if (!this.voiceEnabled || typeof window === 'undefined') return;
+    const cleanPath = relativePath.replace(/^\/+/, '').replace(/\.mp3$/i, '');
+    const url = `/assets/voices/${cleanPath}.mp3`;
+    const cacheKey = `static|${url}`;
+    if (this.voiceBufferCache.has(cacheKey) || this.voiceRawCache.has(cacheKey)) return;
+    void fetch(url)
+      .then(async (res) => {
+        if (!res.ok) return null;
+        const ct = res.headers.get('content-type') ?? '';
+        if (ct.includes('text/html')) return null;
+        const buf = await res.arrayBuffer();
+        return buf.byteLength > 200 ? buf : null;
+      })
+      .then((buf) => {
+        if (!buf) return;
+        this.voiceRawCache.set(cacheKey, buf);
+        if (this.ctx && !this.voiceBufferCache.has(cacheKey)) {
+          this.ctx
+            .decodeAudioData(buf.slice(0))
+            .then((decoded) => this.voiceBufferCache.set(cacheKey, decoded))
+            .catch(() => {});
+        }
+      })
+      .catch(() => {});
+  }
+
+  /** Plays real environmental audio for Station 4 Sound Radar with BGM completely paused */
   public playRadarSound(soundId: string, fallbackCue?: string) {
     if (!this.sfxEnabled && !this.voiceEnabled) return;
     const url = RADAR_SOUND_FILES[soundId];
@@ -571,29 +766,47 @@ class ToySoundEngine {
       });
   }
 
-  /** Plays the full warm storytelling recording of ناصر کشاورز's Star Poem */
-  public playFullStarPoem(fallbackText: string) {
-    if (!this.voiceEnabled) return;
-    this.speakViaGemini(fallbackText, { character: 'rex', clipId: 'poem_full' });
+  /** Plays the authentic ناصر کشاورز textbook Star Poem directly from offline local MP3 */
+  public playFullStarPoem(fallbackText: string, onEnded?: () => void) {
+    if (!this.voiceEnabled) {
+      onEnded?.();
+      return;
+    }
+    this.playStaticVoice('poem_full', fallbackText, { character: 'rex', onEnded });
   }
 
-  /** Plays Sheriff Woody's warm human Persian guide explaining what to do in the current section */
+  /** Plays an individual stanza (1..4) of the Star Poem directly from offline local MP3 */
+  public playStarPoemVerse(verseNumber: 1 | 2 | 3 | 4, fallbackText?: string, onEnded?: () => void) {
+    if (!this.voiceEnabled) {
+      onEnded?.();
+      return;
+    }
+    this.playStaticVoice(`poem_verse_${verseNumber}`, fallbackText, {
+      character: 'rex',
+      onEnded,
+    });
+  }
+
+  /** Plays Sheriff Woody's warm Persian guide directly from static local MP3 (zero server dependency!) */
   public playWoodySectionGuide(section: SectionGuideKey): string {
     const text = WOODY_SECTION_GUIDES[section];
     this.playCharacterMotif('woody', 'greet');
-    this.speakPersian(text, { character: 'woody', clipId: `guide_${section}` });
+    this.playStaticVoice(`guide_${section}`, text, { character: 'woody' });
     return text;
   }
 
   /**
-   * Silently pre-fetches & decodes an ALREADY disk-cached voice clip into RAM (cacheOnly=true)
-   * so the next tap plays with 0ms latency while NEVER burning live API quota or logging 429s.
+   * Silently pre-fetches & decodes a voice clip into RAM (static local MP3 first when clipId is given).
    */
   public preloadVoice(
     text: string,
     opts?: { character?: CharacterVoice; slow?: boolean; clipId?: string },
   ) {
     if (!this.voiceEnabled || typeof window === 'undefined') return;
+    if (opts?.clipId) {
+      this.preloadStaticVoice(opts.clipId);
+      return;
+    }
     const trimmed = text.trim();
     if (!trimmed) return;
     const character = opts?.character ?? 'narrator';
@@ -603,7 +816,6 @@ class ToySoundEngine {
 
     void this.fetchTtsBuffer(trimmed, character, slow, cacheKey, {
       cacheOnly: true,
-      clipId: opts?.clipId,
     });
   }
 
@@ -745,16 +957,19 @@ class ToySoundEngine {
     character: CharacterVoice,
     kind: ReactionKind,
     customText?: string,
+    opts?: { speakCustom?: boolean },
   ): string {
     const bank = CHARACTER_DIALOGUES[character]?.[kind] ?? CHARACTER_DIALOGUES.narrator[kind];
-    // Always speak the canonical pre-cached reaction line (bank[0]) for guaranteed 0ms RAM/disk cache hit,
-    // while showing the rich word-specific displayLine in the character's speech bubble!
     const spokenLine = bank[0];
     const displayLine = customText ?? bank[Math.floor(Math.random() * bank.length)];
     this.playCharacterMotif(character, kind);
     if (!this.voiceEnabled) return displayLine;
 
-    this.speakViaGemini(spokenLine, { character, clipId: `${character}_${kind}` });
+    if (opts?.speakCustom && customText) {
+      this.speakViaGemini(customText, { character });
+    } else {
+      this.playStaticVoice(`${character}_${kind}`, spokenLine, { character });
+    }
     return displayLine;
   }
 
@@ -987,7 +1202,6 @@ class ToySoundEngine {
             const buf = await res.arrayBuffer();
             if (buf.byteLength <= 44) return null;
             this.voiceRawCache.set(cacheKey, buf);
-            // Eagerly decode into AudioBuffer in background when AudioContext is ready
             if (this.ctx && !this.voiceBufferCache.has(cacheKey)) {
               this.ctx
                 .decodeAudioData(buf.slice(0))
@@ -1019,13 +1233,35 @@ class ToySoundEngine {
 
   private speakViaGemini(
     text: string,
-    opts?: { character?: CharacterVoice; slow?: boolean; clipId?: string },
+    opts?: {
+      character?: CharacterVoice;
+      slow?: boolean;
+      clipId?: string;
+      onEnded?: () => void;
+      bypassStatic?: boolean;
+    },
   ) {
-    if (!this.voiceEnabled || typeof window === 'undefined') return;
+    if (!this.voiceEnabled || typeof window === 'undefined') {
+      opts?.onEnded?.();
+      return;
+    }
     this.ensureContext();
 
+    // Static local MP3 first when clipId is specified (works 100% offline!)
+    if (opts?.clipId && !opts.bypassStatic) {
+      this.playStaticVoice(opts.clipId, text, {
+        character: opts.character,
+        slow: opts.slow,
+        onEnded: opts.onEnded,
+      });
+      return;
+    }
+
     const trimmed = text.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      opts?.onEnded?.();
+      return;
+    }
 
     const character = opts?.character ?? 'narrator';
     const slow = Boolean(opts?.slow);
@@ -1037,40 +1273,48 @@ class ToySoundEngine {
       this.activeTtsAbort = null;
     }
 
-    // 1. Instant 0ms playback from decoded AudioBuffer RAM cache!
     const decodedHit = this.voiceBufferCache.get(cacheKey);
     if (decodedHit) {
-      this.playDecodedBuffer(decodedHit, 'voice');
+      this.playDecodedBuffer(decodedHit, 'voice', opts?.onEnded);
       return;
     }
 
-    // 2. Fast decode & play from raw audio RAM cache!
     const rawHit = this.voiceRawCache.get(cacheKey);
     if (rawHit) {
-      void this.decodeAndPlayRaw(rawHit, cacheKey, 'voice', reqId);
+      void this.decodeAndPlayRaw(rawHit, cacheKey, 'voice', reqId, opts?.onEnded);
       return;
     }
 
-    if (this.geminiConfigured === false) return;
+    if (this.geminiConfigured === false) {
+      opts?.onEnded?.();
+      return;
+    }
 
-    // Stop any currently playing older voice immediately on new button tap so feedback feels crisp
     this.stopVoiceChannel();
 
     void this.fetchTtsBuffer(trimmed, character, slow, cacheKey, {
       clipId: opts?.clipId,
     }).then((buf) => {
-      if (reqId !== this.speechRequestId || !buf) return;
-      void this.decodeAndPlayRaw(buf, cacheKey, 'voice', reqId);
+      if (reqId !== this.speechRequestId) return;
+      if (!buf) {
+        opts?.onEnded?.();
+        return;
+      }
+      void this.decodeAndPlayRaw(buf, cacheKey, 'voice', reqId, opts?.onEnded);
     });
   }
 
   public speakPersian(
     text: string,
-    opts?: { character?: CharacterVoice; slow?: boolean; clipId?: string },
+    opts?: { character?: CharacterVoice; slow?: boolean; clipId?: string; onEnded?: () => void },
   ) {
-    if (!this.voiceEnabled || typeof window === 'undefined') return;
+    if (!this.voiceEnabled || typeof window === 'undefined') {
+      opts?.onEnded?.();
+      return;
+    }
     this.speakViaGemini(text, opts);
   }
 }
 
 export const soundEngine = new ToySoundEngine();
+

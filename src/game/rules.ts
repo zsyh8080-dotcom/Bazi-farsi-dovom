@@ -349,3 +349,198 @@ export function formatChildName(childName: string, fallback = 'قهرمان'): s
   return clean.length > 0 ? clean : fallback;
 }
 
+export type RexTabId = 'dictation' | 'stories' | 'radar' | 'poem';
+
+export const REX_TAB_ORDER: readonly RexTabId[] = ['dictation', 'stories', 'radar', 'poem'];
+
+/**
+ * Pure evaluator for Station 4 (Rex Corner).
+ * Guarantees that completing ONLY one sub-tab (e.g. jumping directly to Star Poem)
+ * NEVER completes Station 4 or awards the full-station 3-star medal.
+ */
+export function evaluateStation4Completion(
+  completedTabs: Record<RexTabId, boolean>,
+): {
+  allComplete: boolean;
+  completedCount: number;
+  remainingTabs: RexTabId[];
+  nextIncompleteTab: RexTabId | null;
+} {
+  const remainingTabs = REX_TAB_ORDER.filter((tab) => !completedTabs[tab]);
+  return {
+    allComplete: remainingTabs.length === 0,
+    completedCount: REX_TAB_ORDER.length - remainingTabs.length,
+    remainingTabs,
+    nextIncompleteTab: remainingTabs[0] ?? null,
+  };
+}
+
+/**
+ * 2-tier progressive scaffolding hint level:
+ * 0 = no hint
+ * 1 = meaningful contextual clue (helps child think without giving away the answer)
+ * 2 = eliminate one wrong option
+ * 3 = flashlight glow on the correct answer
+ */
+export function getProgressiveHintLevel(
+  wrongAttempts: number,
+  manualHintClicks: number,
+): 0 | 1 | 2 | 3 {
+  const total = Math.max(0, wrongAttempts) + Math.max(0, manualHintClicks);
+  if (total <= 0) return 0;
+  if (total === 1) return 1;
+  if (total === 2) return 2;
+  return 3;
+}
+
+export type SkillOutcome = 'firstTry' | 'withHint' | 'needsReview';
+
+/**
+ * Classifies how a child answered an item for the 3-state parent report.
+ */
+export function classifyAttemptOutcome(
+  wrongAttemptsBeforeSuccess: number,
+  usedHint: boolean,
+): SkillOutcome {
+  if (wrongAttemptsBeforeSuccess === 0 && !usedHint) return 'firstTry';
+  if (wrongAttemptsBeforeSuccess <= 1 && usedHint) return 'withHint';
+  return 'needsReview';
+}
+
+/**
+ * Contextual Grade 2 clues for Synonym Train (Tier 1 hint — never directly spoils the answer!).
+ */
+const SYNONYM_CLUES: Record<string, string> = {
+  پاکیزه: 'وقتی دست‌ها و کلاس هیچ گرد و خاکی نداره، چطوریه؟',
+  'خوش‌حال': 'وقتی جایزه می‌گیری و لبخند می‌زنی، چه حسی داری؟',
+  آهسته: 'لاک‌پشت بدون عجله و یواش راه می‌ره؛ چه کلمه‌ای هم‌معنیشه؟',
+  مراقبت: 'وقتی از گوش‌هات خوب نگهداری می‌کنی، داری ازشون چه کار می‌کنی؟',
+  پاسخ: 'وقتی معلّم سؤال می‌پرسه، تو چی بهش می‌دی؟',
+  'اوّل': 'نقطه‌ی شروع یک مسابقه یا داستان رو چی می‌گن؟',
+  تلاش: 'وقتی برای یاد گرفتن یک کار سخت زحمت می‌کشی، داری چی کار می‌کنی؟',
+  خیلی: 'وقتی ستاره‌ها بیش از حد قشنگ باشن، به جای «خیلی» چی می‌گیم؟',
+  زیبا: 'وقتی حنایی خودش رو شست، خال‌خالی گفت چقدر قشنگ و ... شدی!',
+  سالم: 'کسی که هیچ بیماری نداره و بدنش قویه چطوریه؟',
+  'معلّم': 'کسی که توی کلاس درس می‌ده و به ما چیزهای خوب یاد می‌ده کیه؟',
+  پاکیزگی: 'شست‌وشو و تمیز نگه داشتن بدن و محیط رو چی می‌گن؟',
+  پرسش: 'وقتی چیزی رو نمی‌دونی و از معلّم می‌پرسی، داری چی مطرح می‌کنی؟',
+  گفت: 'برای بزرگان و پیامبر(ص) به جای کلمه‌ی «گفت» از چه کلمه‌ی محترمانه‌ای استفاده می‌کنیم؟',
+  سرانجام: 'آخر و نتیجه‌ی یک داستان رو با چه کلمه‌ای می‌گن؟',
+  'فوراً': 'وقتی پرنده‌ها خیلی تند و بدون معطلی حنایی رو بلند کردند، یعنی چطوری؟',
+  راز: 'چیز پنهان و مهمی که همه‌ی مردم راز تندرستی رو باهاش فهمیدند چیه؟',
+  سفارش: 'حرف خوب و نکته‌ای که پیامبر(ص) برای سلامتی به مردم یاد دادند چیه؟',
+  شاداب: 'وقتی خوب استراحت می‌کنی و پرانرژی می‌شی، چه حالتی داری؟',
+  دوست: 'کسی که کنارت می‌مونه و کمکت می‌کنه مثل خال‌خالی برای حنایی، کیه؟',
+};
+
+export function getSynonymContextualClue(promptWord: string): string {
+  return (
+    SYNONYM_CLUES[promptWord] ??
+    `به معنی «${promptWord}» توی جمله‌ی کتاب فکر کن؛ کدام واگن دقیقاً همین معنی رو می‌ده؟`
+  );
+}
+
+/**
+ * Schedules a word solved with a hint/mistake to reappear 2-3 steps later in the session queue
+ * for authentic spaced review without endless duplication.
+ */
+export function scheduleSpacedReviewItem<T extends { id: string }>(
+  queue: readonly T[],
+  currentIndex: number,
+  item: T,
+  offset = 2,
+): T[] {
+  const alreadyAhead = queue.slice(currentIndex + 1).some((q) => q.id === item.id);
+  if (alreadyAhead) return [...queue];
+  const insertAt = Math.min(queue.length, currentIndex + 1 + Math.max(1, offset));
+  const next = [...queue];
+  next.splice(insertAt, 0, item);
+  return next;
+}
+
+/**
+ * Validates chunk assembly in Sentence Postman ("پستچیِ جمله‌ها").
+ */
+export function checkSentencePostmanOrder(
+  selectedChunks: readonly string[],
+  expectedChunks: readonly string[],
+): boolean {
+  if (selectedChunks.length !== expectedChunks.length) return false;
+  return selectedChunks.every(
+    (chunk, idx) => normalizePersianWord(chunk) === normalizePersianWord(expectedChunks[idx]),
+  );
+}
+
+export interface RoomPrizeDefinition {
+  id: string;
+  name: string;
+  emoji: string;
+  unlockRequirementLabel: string;
+  unlockBy:
+    | { type: 'station'; station: 'station1' | 'station2' | 'station3' | 'station4' }
+    | { type: 'subsection'; key: string };
+  defaultSlot: string;
+  glowWhenPlaced?: boolean;
+}
+
+export const ROOM_PRIZES: readonly RoomPrizeDefinition[] = [
+  {
+    id: 'toy-train',
+    name: 'قطار چوبی کلمات',
+    emoji: '🚂',
+    unlockRequirementLabel: 'تکمیل ایستگاه ۱ (یا هم‌معنی‌ها)',
+    unlockBy: { type: 'subsection', key: 'station1:synonyms' },
+    defaultSlot: 'rug-right',
+  },
+  {
+    id: 'toy-buzz-rocket',
+    name: 'موشک باز لایت‌یر',
+    emoji: '🚀',
+    unlockRequirementLabel: 'تکمیل ایستگاه ۲ یا ۳',
+    unlockBy: { type: 'subsection', key: 'station2:antonyms' },
+    defaultSlot: 'shelf-left',
+  },
+  {
+    id: 'toy-alien-claw',
+    name: 'برچسب تمیز آدم‌فضایی',
+    emoji: '🛸',
+    unlockRequirementLabel: 'تکمیل چنگک املا',
+    unlockBy: { type: 'subsection', key: 'station3:spelling' },
+    defaultSlot: 'desk-left',
+  },
+  {
+    id: 'toy-carrot-basket',
+    name: 'سبد هویج خرگوش‌ها',
+    emoji: '🥕',
+    unlockRequirementLabel: 'تکمیل دیکته یا قصه‌های رکس',
+    unlockBy: { type: 'subsection', key: 'station4:dictation' },
+    defaultSlot: 'rug-left',
+  },
+  {
+    id: 'toy-star-lamp',
+    name: 'چراغ شب‌خواب ستاره',
+    emoji: '🌟',
+    unlockRequirementLabel: 'کامل کردن شعر «ستاره»',
+    unlockBy: { type: 'subsection', key: 'station4:poem' },
+    defaultSlot: 'nightstand',
+    glowWhenPlaced: true,
+  },
+  {
+    id: 'toy-rex-mic',
+    name: 'ضبط‌صوت صداخانه‌ی رکس',
+    emoji: '🎙️',
+    unlockRequirementLabel: 'تمرین در صداخانه‌ی رکس',
+    unlockBy: { type: 'subsection', key: 'rex-studio' },
+    defaultSlot: 'desk-right',
+  },
+  {
+    id: 'toy-postman-bag',
+    name: 'صندوق پستِ جمله‌ها',
+    emoji: '📮',
+    unlockRequirementLabel: 'رساندن نامه‌ها در پستچیِ جمله‌ها',
+    unlockBy: { type: 'subsection', key: 'sentence-postman' },
+    defaultSlot: 'shelf-right',
+  },
+];
+
+

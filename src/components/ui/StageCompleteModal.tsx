@@ -106,7 +106,7 @@ export function StageCompleteModal({
             type="button"
             onClick={onGoHome}
             aria-label="بازگشت به خانه"
-            className="toy-btn flex-1 min-h-[58px] px-4 rounded-2xl bg-[#4AA9E6] hover:bg-[#3895D3] text-white border-b-4 border-[#1D6DA4] font-black text-base flex items-center justify-center gap-2"
+            className="toy-btn flex-1 min-h-[56px] px-4 rounded-2xl bg-[#4AA9E6] hover:bg-[#3895D3] text-[#0F172A] border-b-4 border-[#1D6DA4] font-black text-base flex items-center justify-center gap-2"
           >
             <Home className="w-5 h-5" />
             <span>خانه</span>
@@ -115,7 +115,7 @@ export function StageCompleteModal({
             type="button"
             onClick={onReplay}
             aria-label="دور جدید با کلمات تازه"
-            className="toy-btn flex-1 min-h-[58px] px-5 rounded-2xl bg-[#FFD13B] hover:bg-[#F5C21B] text-[#1E293B] border-b-4 border-[#CA8A04] font-black text-base flex items-center justify-center gap-2"
+            className="toy-btn flex-1 min-h-[56px] px-5 rounded-2xl bg-[#FFD13B] hover:bg-[#F5C21B] text-[#0F172A] border-b-4 border-[#CA8A04] font-black text-base flex items-center justify-center gap-2"
           >
             <RotateCcw className="w-5 h-5" />
             <span>کلمات جدید و بازی دوباره</span>

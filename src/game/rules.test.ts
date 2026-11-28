@@ -6,22 +6,33 @@ import {
   calculateCoinsForStep,
   calculateStars,
   checkDictationAssembly,
+  checkSentencePostmanOrder,
+  classifyAttemptOutcome,
   createRandomSeed,
+  evaluateStation4Completion,
   formatChildName,
   formatSpellingOptionLetter,
   formatSpellingWordParts,
   generateParentMathChallenge,
+  getProgressiveHintLevel,
+  getSynonymContextualClue,
   normalizeDigits,
   normalizePersianWord,
   PERSIAN_QUESTION_WORDS,
   pickHomophoneDistractor,
   prioritizeUnseenItems,
+  scheduleSpacedReviewItem,
   shouldShowFlashlightHint,
   shuffleArray,
   splitWordIntoBlocks,
   toPersianNumber,
   validateParentMathAnswer,
 } from './rules';
+import {
+  createDefaultSkillStats,
+  deserializeProgressSnapshot,
+  serializeProgressSnapshot,
+} from '../store/gameStore';
 
 const curriculumPath = path.resolve(process.cwd(), 'src/data/curriculum.json');
 const rawText = fs.readFileSync(curriculumPath, 'utf-8');
@@ -73,22 +84,18 @@ test('custom dictation word splitting and distractor selection work cleanly', ()
 });
 
 test('Persian spelling trap positional shaping renders initial/medial/final forms accurately', () => {
-  // هویج: initial هـ connects to و
   assert.equal(formatSpellingOptionLetter('ه', '', 'ویج'), 'هـ');
   assert.equal(formatSpellingOptionLetter('ح', '', 'ویج'), 'حـ');
   assert.equal(formatSpellingOptionLetter('خ', '', 'ویج'), 'خـ');
 
-  // کثیف: medial ـثـ connects to ک and ی
   assert.equal(formatSpellingOptionLetter('ث', 'ک', 'یف'), 'ـثـ');
   assert.equal(formatSpellingOptionLetter('س', 'ک', 'یف'), 'ـسـ');
 
-  // لذّت: ذ connects on right to ل, non-joining on left -> ـذ
   const lezzat = formatSpellingWordParts('ل', 'ت', ['ذ', 'ز', 'ظ']);
   assert.equal(lezzat.displayBefore, 'لـ');
   assert.equal(lezzat.displayAfter, 'ت');
   assert.equal(formatSpellingOptionLetter('ذ', 'ل', 'ت'), 'ـذ');
 
-  // مواظبت: ظ after ا (non-joining) before ب -> ظـ
   const movazebat = formatSpellingWordParts('موا', 'بت', ['ظ', 'ض', 'ط']);
   assert.equal(movazebat.displayBefore, 'موا');
   assert.equal(movazebat.displayAfter, 'ـبت');
@@ -199,19 +206,12 @@ test('preparePersianForTts vocalizes character names and Grade 2 words accuratel
 });
 
 test('prioritizeUnseenItems prefers unseen items and wraps cleanly when exhausted', () => {
-  const pool = [
-    { id: 'a' },
-    { id: 'b' },
-    { id: 'c' },
-    { id: 'd' },
-    { id: 'e' },
-  ];
+  const pool = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }, { id: 'e' }];
   const pick1 = prioritizeUnseenItems(pool, ['a', 'b', 'c'], 3, 77);
   assert.equal(pick1.length, 3);
   const ids1 = pick1.map((x) => x.id);
   assert.ok(ids1.includes('d') && ids1.includes('e'), 'Must include both remaining unseen items');
 
-  // When all items are seen, it still returns the requested count cleanly
   const pickAllSeen = prioritizeUnseenItems(pool, ['a', 'b', 'c', 'd', 'e'], 4, 99);
   assert.equal(pickAllSeen.length, 4);
   assert.equal(new Set(pickAllSeen.map((x) => x.id)).size, 4);
@@ -226,4 +226,153 @@ test('formatChildName and PERSIAN_QUESTION_WORDS behave cleanly', () => {
   assert.ok(PERSIAN_QUESTION_WORDS.includes('کجا'));
 });
 
+// === NEW REGRESSION & FEATURE UNIT TESTS ===
 
+test('Station 4 REGRESSION: jumping straight to Star Poem NEVER awards full Station 4 completion', () => {
+  const onlyPoem = evaluateStation4Completion({
+    dictation: false,
+    stories: false,
+    radar: false,
+    poem: true,
+  });
+  assert.equal(onlyPoem.allComplete, false);
+  assert.equal(onlyPoem.completedCount, 1);
+  assert.equal(onlyPoem.remainingTabs.length, 3);
+  assert.equal(onlyPoem.nextIncompleteTab, 'dictation');
+
+  const threeDone = evaluateStation4Completion({
+    dictation: true,
+    stories: true,
+    radar: false,
+    poem: true,
+  });
+  assert.equal(threeDone.allComplete, false);
+  assert.equal(threeDone.nextIncompleteTab, 'radar');
+
+  const allFourDone = evaluateStation4Completion({
+    dictation: true,
+    stories: true,
+    radar: true,
+    poem: true,
+  });
+  assert.equal(allFourDone.allComplete, true);
+  assert.equal(allFourDone.completedCount, 4);
+  assert.equal(allFourDone.nextIncompleteTab, null);
+});
+
+test('2-tier progressive scaffolding hints & contextual synonym clues work cleanly', () => {
+  assert.equal(getProgressiveHintLevel(0, 0), 0);
+  assert.equal(getProgressiveHintLevel(1, 0), 1);
+  assert.equal(getProgressiveHintLevel(0, 1), 1);
+  assert.equal(getProgressiveHintLevel(1, 1), 2);
+  assert.equal(getProgressiveHintLevel(2, 1), 3);
+
+  const clue = getSynonymContextualClue('مراقبت');
+  assert.ok(clue.includes('نگهداری'), 'Should return contextual clue for مراقبت');
+  assert.equal(clue.includes('مواظبت'), false, 'Tier 1 clue must not spoil the answer directly');
+});
+
+test('3-state skill classification and spaced review scheduling work accurately', () => {
+  assert.equal(classifyAttemptOutcome(0, false), 'firstTry');
+  assert.equal(classifyAttemptOutcome(0, true), 'withHint');
+  assert.equal(classifyAttemptOutcome(1, true), 'withHint');
+  assert.equal(classifyAttemptOutcome(2, false), 'needsReview');
+
+  const queue = [{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }, { id: 'w4' }];
+  const withReview = scheduleSpacedReviewItem(queue, 0, queue[0], 2);
+  assert.equal(withReview.length, 5);
+  assert.equal(withReview[3].id, 'w1');
+  // Calling again does not duplicate endlessly
+  const deduped = scheduleSpacedReviewItem(withReview, 0, queue[0], 2);
+  assert.equal(deduped.length, 5);
+});
+
+test('Sentence Postman chunk validation normalizes Persian punctuation/connectors', () => {
+  assert.equal(
+    checkSentencePostmanOrder(
+      ['خرس کوچولو', 'دست‌هایش را', 'خوب شست'],
+      ['خرس کوچولو', 'دست‌هایش را', 'خوب شست'],
+    ),
+    true,
+  );
+  assert.equal(
+    checkSentencePostmanOrder(
+      ['خوب شست', 'خرس کوچولو', 'دست‌هایش را'],
+      ['خرس کوچولو', 'دست‌هایش را', 'خوب شست'],
+    ),
+    false,
+  );
+});
+
+test('localStorage persistence snapshot serializes and restores stars, room items, sub-tabs, and 3-state stats', () => {
+  const stats = createDefaultSkillStats();
+  stats.synonyms = { correct: 5, attempts: 6, firstTry: 4, withHint: 1, needsReview: 1 };
+  const raw = serializeProgressSnapshot({
+    childName: 'سارا',
+    coins: 145,
+    stationStars: { station1: 3, station2: 2, station3: 0, station4: 0 },
+    subSectionProgress: { 'station4:poem': true, 'rex-studio': true },
+    lastActivity: { screen: 'station4', subTab: 'poem', label: 'ایستگاه ۴: شعر ستاره' },
+    missedWords: [],
+    customDictationWords: [],
+    savedSentences: ['من دست‌هایم را می‌شویم.'],
+    seenItemIds: ['syn-1', 'punc-15'],
+    skillStats: stats,
+    placedRoomItems: { 'toy-star-lamp': { slotId: 'nightstand', lit: true } },
+    musicEnabled: false,
+    sfxEnabled: true,
+    voiceEnabled: true,
+  });
+
+  const restored = deserializeProgressSnapshot(raw);
+  assert.equal(restored.childName, 'سارا');
+  assert.equal(restored.coins, 145);
+  assert.equal(restored.stationStars?.station1, 3);
+  assert.equal(restored.stationStars?.station4, 0);
+  assert.equal(restored.subSectionProgress?.['station4:poem'], true);
+  assert.equal(restored.placedRoomItems?.['toy-star-lamp']?.lit, true);
+  assert.equal(restored.musicEnabled, false);
+  assert.equal(restored.skillStats?.synonyms.firstTry, 4);
+  assert.equal(restored.skillStats?.synonyms.withHint, 1);
+  assert.equal(restored.lastActivity?.subTab, 'poem');
+});
+
+test('offline static MP3 assets exist on disk with distinct statement/question intonation clips', () => {
+  const voicesDir = path.resolve(process.cwd(), 'public/assets/voices');
+  const requiredFiles = [
+    'poem_full.mp3',
+    'poem_verse_1.mp3',
+    'poem_verse_2.mp3',
+    'poem_verse_3.mp3',
+    'poem_verse_4.mp3',
+    'read_1.mp3',
+    'read_2.mp3',
+    'read_3.mp3',
+    'read_4.mp3',
+    'items/punc_punc-15.mp3',
+    'items/punc_punc-16.mp3',
+  ];
+
+  for (const rel of requiredFiles) {
+    const full = path.join(voicesDir, rel);
+    assert.ok(fs.existsSync(full), `Missing static MP3: ${rel}`);
+    assert.ok(fs.statSync(full).size > 5000, `MP3 too small / corrupt: ${rel}`);
+  }
+
+  // Verify question (punc-15) and statement (punc-16) are genuinely distinct recordings
+  const qBuf = fs.readFileSync(path.join(voicesDir, 'items/punc_punc-15.mp3'));
+  const sBuf = fs.readFileSync(path.join(voicesDir, 'items/punc_punc-16.mp3'));
+  assert.equal(qBuf.equals(sBuf), false, 'Question and statement MP3s must not be identical!');
+
+  // Verify all 22 curriculum dictation words have offline word-only & slow MP3 clips
+  for (let i = 1; i <= 22; i++) {
+    assert.ok(
+      fs.existsSync(path.join(voicesDir, `items/dic_word_dic-${i}.mp3`)),
+      `Missing dic_word_dic-${i}.mp3`,
+    );
+    assert.ok(
+      fs.existsSync(path.join(voicesDir, `items/dic_slow_dic-${i}.mp3`)),
+      `Missing dic_slow_dic-${i}.mp3`,
+    );
+  }
+});
